@@ -31,12 +31,12 @@ What HTML could look like if today's proposals land.
 
 ---
 
-## Slide 3: Why HTML Matters Now
+## Slide 3: Wait — Isn't AI Replacing…
 
-1. **AI instead of browsing** — Less patience for slow, buggy pages
-2. **AI building websites** — More glue code = more things that break
+1. **UI?** — Less patience for slow, buggy pages when we *do* visit one
+2. **Developers?** — Less reason for fragile glue code on top
 
-**Stronger platform. Fewer moving parts.**
+**Either way: a stronger platform, fewer moving parts.**
 
 > **Speaker notes:** Let's address the obvious question: why care about HTML when AI writes websites and answers our questions? Because when someone *does* click through to a real page, their bar is higher and their patience is lower. And whether a human or an AI is writing the code, a stronger platform underneath means fewer bugs and accessibility that works out of the box.
 
