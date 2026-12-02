@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Future of HTML</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-elevated: #131b31;
+    --bg-code: #0d1426;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #a78bfa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 10%, rgba(56, 189, 248, 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 90%, rgba(167, 139, 250, 0.10), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Deck container */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 7vw, 7rem) clamp(4.5rem, 8vh, 6rem);
+    opacity: 0;
+    transform: translateX(36px) scale(0.99);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    overflow-y: auto;
+  }
+
+  .slide.prev {
+    transform: translateX(-36px) scale(0.99);
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .slide-inner {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Title slide styling */
+  .slide.title-slide .slide-inner {
+    text-align: left;
+    max-width: 960px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6.2vw, 5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 75%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.25rem;
+  }
+
+  h2 {
+    font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  p {
+    font-size: clamp(1.1rem, 1.75vw, 1.45rem);
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    color: #cbd5e1;
+    line-height: 1.45;
+    max-width: 42ch;
+    margin-bottom: 1.5rem;
+  }
+
+  strong { color: #ffffff; font-weight: 700; }
+
+  ul, ol {
+    margin: 0.75rem 0 1.25rem 1.4rem;
+    font-size: clamp(1.05rem, 1.65vw, 1.38rem);
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  li { margin-bottom: 0.55rem; }
+  li::marker { color: var(--accent); font-weight: 700; }
+
+  /* Status badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: clamp(0.75rem, 1.1vw, 0.92rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .badge.shipped {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--green);
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+  .badge.closer {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  .badge.incubation {
+    background: rgba(167, 139, 250, 0.14);
+    color: var(--accent-2);
+    border-color: rgba(167, 139, 250, 0.35);
+  }
+  .badge.early {
+    background: rgba(251, 191, 36, 0.13);
+    color: var(--amber);
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+  .badge.credit {
+    background: rgba(148, 163, 184, 0.1);
+    color: #cbd5e1;
+    border-color: rgba(148, 163, 184, 0.22);
+    font-weight: 500;
+  }
+
+  /* Inline code */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: rgba(56, 189, 248, 0.11);
+    color: #7dd3fc;
+    padding: 0.12em 0.38em;
+    border-radius: 6px;
+  }
+
+  /* Code blocks */
+  pre {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: clamp(1rem, 1.8vw, 1.45rem) clamp(1.1rem, 2vw, 1.65rem);
+    overflow-x: auto;
+    margin: 1rem 0 1.25rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    color: #e2e8f0;
+    font-size: clamp(0.88rem, 1.35vw, 1.14rem);
+    line-height: 1.55;
+    display: block;
+  }
+
+  /* Syntax highlighting tokens */
+  .tok-comment { color: #64748b; font-style: italic; }
+  .tok-tag { color: #38bdf8; }
+  .tok-attr { color: #c4b5fd; }
+  .tok-str { color: #34d399; }
+  .tok-pi { color: #fbbf24; font-weight: 600; }
+  .tok-hl {
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.13);
+    padding: 0.05em 0.28em;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .tok-ftl-key { color: #38bdf8; font-weight: 600; }
+  .tok-ftl-var { color: #fbbf24; }
+
+  /* Cards & grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin: 1rem 0;
+  }
+  .split-visual {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+    gap: 1.75rem;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+  @media (max-width: 900px) {
+    .grid-2, .split-visual { grid-template-columns: 1fr; }
+  }
+
+  /* HTML Mail visual mockup */
+  .app-mock {
+    background: #0f172a;
+    border: 1.5px solid rgba(148, 163, 184, 0.25);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    position: relative;
+  }
+  .mock-chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.85rem;
+    background: #172036;
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #475569;
+  }
+  .mock-dot.r { background: #fb7185; }
+  .mock-dot.y { background: #fbbf24; }
+  .mock-dot.g { background: #34d399; }
+  .mock-url {
+    margin-left: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .mock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0.9rem;
+    background: #131c33;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .mock-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .mock-btn {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 7px;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .mock-pill {
+    background: var(--accent);
+    color: #0b1020;
+    border-radius: 999px;
+    padding: 0.08rem 0.48rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+  .mock-pill.patched {
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+  }
+  .mock-pill.placeholder {
+    background: rgba(251, 191, 36, 0.16);
+    color: var(--amber);
+    border: 1px dashed var(--amber);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+  .mock-search {
+    margin: 0.65rem 0.85rem 0.45rem;
+    padding: 0.42rem 0.7rem;
+    background: #0b1020;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+  .mock-list {
+    padding: 0.35rem 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .mock-row {
+    background: #172036;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 10px;
+    padding: 0.58rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .mock-row.patched {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  .mock-row-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+  .mock-row-top strong { color: #ffffff; }
+  .mock-row-top span { color: var(--text-muted); font-size: 0.72rem; }
+  .mock-row-sub {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+  }
+  .mock-placeholder-box {
+    border: 1.5px dashed var(--amber);
+    background: rgba(251, 191, 36, 0.06);
+    border-radius: 10px;
+    padding: 0.85rem 0.75rem;
+    text-align: center;
+    color: var(--amber);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .mock-skel {
+    height: 10px;
+    border-radius: 5px;
+    background: rgba(148, 163, 184, 0.18);
+    margin: 0.45rem auto 0;
+    width: 75%;
+  }
+  .slide.active .mock-skel {
+    animation: skelPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes skelPulse {
+    0%, 100% { opacity: 0.45; }
+    50%      { opacity: 0.95; }
+  }
+  .mock-loading-card {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(23, 32, 54, 0.85);
+    border-radius: 10px;
+    padding: 0.95rem 0.75rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  /* Animated streaming swap (Slide 6) */
+  .mock-stream-stage {
+    position: relative;
+    min-height: 118px;
+  }
+  .mock-stream-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mock-stream-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .slide.active .mock-stream-loading {
+    animation: streamLoadingOut 5.2s ease infinite;
+  }
+  @keyframes streamLoadingOut {
+    0%, 34%   { opacity: 1; transform: scale(1); }
+    42%, 86%  { opacity: 0; transform: scale(0.97); pointer-events: none; }
+    94%, 100% { opacity: 1; transform: scale(1); }
+  }
+  .slide.active .mock-stream-rows {
+    animation: streamRowsIn 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes streamRowsIn {
+    0%, 36%   { opacity: 0; transform: translateY(6px); }
+    46%, 84%  { opacity: 1; transform: translateY(0); }
+    92%, 100% { opacity: 0; transform: translateY(6px); }
+  }
+  .slide.active .mock-pill.stream-badge {
+    animation: streamBadgeIn 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes streamBadgeIn {
+    0%, 16%   { opacity: 0; transform: scale(0.5); }
+    26%, 84%  { opacity: 1; transform: scale(1); }
+    92%, 100% { opacity: 0; transform: scale(0.5); }
+  }
+  /* Animated partial search (Slide 8): input stays focused while list updates */
+  .mock-search-focused {
+    margin: 0.65rem 0.85rem 0.45rem;
+    padding: 0.42rem 0.65rem;
+    background: #0b1020;
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mock-search-left {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .mock-typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    font-family: var(--font-mono);
+    width: 6ch;
+  }
+  .slide.active .mock-typed {
+    animation: typeQuery 5.4s steps(6, end) infinite;
+  }
+  @keyframes typeQuery {
+    0%, 12%   { width: 0ch; }
+    32%, 80%  { width: 6ch; }
+    90%, 100% { width: 0ch; }
+  }
+  .mock-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+  }
+  .slide.active .mock-caret {
+    animation: blinkCaret 0.9s step-end infinite;
+  }
+  @keyframes blinkCaret {
+    0%, 50%  { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  .mock-focus-tag {
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+  }
+  .slide.active .mock-row.filter-keep {
+    animation: filterKeep 5.4s ease infinite;
+  }
+  @keyframes filterKeep {
+    0%, 36%   { border-color: rgba(148, 163, 184, 0.12); background: #172036; }
+    44%, 80%  { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.08); }
+    88%, 100% { border-color: rgba(148, 163, 184, 0.12); background: #172036; }
+  }
+  .slide.active .mock-row.filter-drop {
+    animation: filterDrop 5.4s ease infinite;
+  }
+  @keyframes filterDrop {
+    0%, 34%   { opacity: 1; max-height: 64px; padding-top: 0.58rem; padding-bottom: 0.58rem; margin: 0; }
+    44%, 80%  { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; border-width: 0; overflow: hidden; }
+    90%, 100% { opacity: 1; max-height: 64px; padding-top: 0.58rem; padding-bottom: 0.58rem; }
+  }
+  /* Compose modal over HTML Mail inbox (Slide 14) */
+  .mock-modal-stage {
+    position: relative;
+    min-height: 215px;
+    padding: 0.6rem;
+    background: #0b1020;
+  }
+  .mock-modal-bg {
+    opacity: 0.25;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .mock-modal-card {
+    position: absolute;
+    inset: 0.65rem;
+    background: #141e36;
+    border: 1.5px solid rgba(56, 189, 248, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mock-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0.75rem;
+    background: #1b2847;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  /* Animated EN <-> ES localization swap (Slide 17) */
+  .mock-l10n-stage {
+    position: relative;
+  }
+  .mock-l10n-es {
+    position: absolute;
+    inset: 0;
+  }
+  .slide.active .mock-l10n-en {
+    animation: l10nEn 5.4s ease infinite;
+  }
+  .slide.active .mock-l10n-es {
+    animation: l10nEs 5.4s ease infinite;
+  }
+  @keyframes l10nEn {
+    0%, 42%   { opacity: 1; }
+    50%, 92%  { opacity: 0; }
+    100%      { opacity: 1; }
+  }
+  @keyframes l10nEs {
+    0%, 42%   { opacity: 0; }
+    50%, 92%  { opacity: 1; }
+    100%      { opacity: 0; }
+  }
+  /* Drawer overlay mockup (animated) */
+  .mock-body-drawer {
+    position: relative;
+    overflow: hidden;
+    min-height: 215px;
+  }
+  .mock-drawer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 54%;
+    background: #18233d;
+    border-right: 2px solid var(--accent);
+    box-shadow: 12px 0 28px rgba(0, 0, 0, 0.45);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    z-index: 2;
+    transform: translateX(-102%);
+  }
+  .slide.active .mock-drawer {
+    animation: drawerSlide 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes drawerSlide {
+    0%, 12%   { transform: translateX(-102%); }
+    32%, 68%  { transform: translateX(0%); }
+    86%, 100% { transform: translateX(-102%); }
+  }
+  .mock-drawer-item {
+    padding: 0.35rem 0.55rem;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+  }
+  .mock-drawer-item.active {
+    background: rgba(56, 189, 248, 0.18);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .mock-dimmed {
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .slide.active .mock-dimmed {
+    animation: drawerDim 5s ease infinite;
+  }
+  @keyframes drawerDim {
+    0%, 12%   { opacity: 1; }
+    32%, 68%  { opacity: 0.32; }
+    86%, 100% { opacity: 1; }
+  }
+  .mock-touch-dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.35);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+  }
+  .slide.active .mock-touch-dot.drawer-dot {
+    top: 46%;
+    left: 6%;
+    animation: drawerTouch 5s ease infinite;
+  }
+  @keyframes drawerTouch {
+    0%, 8%    { opacity: 0; transform: translateX(0) scale(0.8); }
+    14%       { opacity: 1; transform: translateX(0) scale(1); }
+    30%       { opacity: 0.9; transform: translateX(115px) scale(1); }
+    36%, 100% { opacity: 0; transform: translateX(125px) scale(0.7); }
+  }
+
+  /* Swipe-to-archive mockup (animated) */
+  .mock-swipe-wrap {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid rgba(251, 191, 36, 0.45);
+  }
+  .mock-swipe-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f59e0b, #fb7185);
+    color: #0b1020;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding-right: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .slide.active .mock-swipe-bg {
+    animation: archiveFlash 4.8s ease infinite;
+  }
+  @keyframes archiveFlash {
+    0%, 44%   { filter: brightness(1); }
+    52%, 66%  { filter: brightness(1.25); background: linear-gradient(135deg, #34d399, #10b981); }
+    80%, 100% { filter: brightness(1); }
+  }
+  .mock-swipe-row {
+    position: relative;
+    z-index: 2;
+    background: #172036;
+    padding: 0.58rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .slide.active .mock-swipe-row {
+    animation: swipeRow 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes swipeRow {
+    0%, 14%   { transform: translateX(0); opacity: 1; }
+    38%, 54%  { transform: translateX(-92px); opacity: 1; }
+    68%, 78%  { transform: translateX(-105%); opacity: 0.25; }
+    88%, 100% { transform: translateX(0); opacity: 1; }
+  }
+  .slide.active .mock-touch-dot.swipe-dot {
+    top: 50%;
+    right: 14%;
+    margin-top: -11px;
+    border-color: var(--amber);
+    background: rgba(251, 191, 36, 0.35);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+    animation: swipeTouch 4.8s ease infinite;
+  }
+  @keyframes swipeTouch {
+    0%, 10%   { opacity: 0; transform: translateX(0) scale(0.8); }
+    16%       { opacity: 1; transform: translateX(0) scale(1); }
+    38%       { opacity: 0.9; transform: translateX(-90px) scale(1); }
+    45%, 100% { opacity: 0; transform: translateX(-98px) scale(0.7); }
+  }
+  /* Form validation mockup */
+  .mock-form {
+    padding: 0.8rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .mock-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+  .mock-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .mock-error-msg {
+    font-size: 0.73rem;
+    color: var(--rose);
+    background: rgba(251, 113, 133, 0.12);
+    border-left: 3px solid var(--rose);
+    padding: 0.22rem 0.5rem;
+    border-radius: 0 5px 5px 0;
+  }
+  .mock-input {
+    background: #0b1020;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0.38rem 0.6rem;
+    font-size: 0.78rem;
+    color: #f8fafc;
+  }
+  .mock-input.invalid {
+    border-color: var(--rose);
+  }
+  .mock-input.valid {
+    border-color: var(--green);
+  }
+  .mock-caption {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+  /* Hovercard mockup (animated) */
+  .mock-hover-row {
+    position: relative;
+  }
+  .mock-hover-target {
+    color: #ffffff;
+    transition: color 0.2s;
+  }
+  .slide.active .mock-hover-target {
+    animation: hoverTarget 5s ease infinite;
+  }
+  @keyframes hoverTarget {
+    0%, 18%   { color: #ffffff; text-decoration: none; }
+    24%, 76%  { color: var(--accent); text-decoration: underline; }
+    84%, 100% { color: #ffffff; text-decoration: none; }
+  }
+  .mock-hovercard {
+    background: #1e293b;
+    border: 1.5px solid var(--accent);
+    border-radius: 11px;
+    padding: 0.65rem 0.8rem;
+    margin: 0.4rem 0 0.15rem 1rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transform-origin: top left;
+  }
+  .slide.active .mock-hovercard {
+    animation: hovercardPop 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes hovercardPop {
+    0%, 28%   { opacity: 0; transform: translateY(-6px) scale(0.94); }
+    38%, 74%  { opacity: 1; transform: translateY(0) scale(1); }
+    84%, 100% { opacity: 0; transform: translateY(-6px) scale(0.94); }
+  }
+  .mock-cursor {
+    position: absolute;
+    top: 16px;
+    left: 28px;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 5;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  }
+  .slide.active .mock-cursor {
+    animation: cursorHover 5s ease infinite;
+  }
+  @keyframes cursorHover {
+    0%, 6%    { transform: translate(110px, 42px); opacity: 0; }
+    12%       { opacity: 1; }
+    24%, 74%  { transform: translate(0px, 0px); opacity: 1; }
+    88%       { transform: translate(95px, 36px); opacity: 0.6; }
+    96%, 100% { transform: translate(110px, 42px); opacity: 0; }
+  }
+  .mock-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0b1020;
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide.active .mock-drawer { animation: none; transform: translateX(0); }
+    .slide.active .mock-dimmed { animation: none; opacity: 0.35; }
+    .slide.active .mock-swipe-row { animation: none; transform: translateX(-86px); }
+    .slide.active .mock-swipe-bg,
+    .slide.active .mock-hovercard,
+    .slide.active .mock-hover-target,
+    .slide.active .mock-skel,
+    .slide.active .mock-stream-rows,
+    .slide.active .mock-pill.stream-badge,
+    .slide.active .mock-typed,
+    .slide.active .mock-row.filter-keep,
+    .slide.active .mock-l10n-es { animation: none; opacity: 1; transform: none; }
+    .slide.active .mock-stream-loading,
+    .slide.active .mock-row.filter-drop,
+    .slide.active .mock-l10n-en { display: none; }
+    .slide.active .mock-touch-dot,
+    .slide.active .mock-cursor { display: none; }
+  }
+
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.45rem;
+  }
+  .card h4 {
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+  }
+  .card p {
+    font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+    margin-bottom: 0;
+  }
+
+  .callout {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(167, 139, 250, 0.08));
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 0.95rem 1.3rem;
+    margin-top: 1rem;
+    font-size: clamp(1.05rem, 1.55vw, 1.3rem);
+    color: #e2e8f0;
+  }
+
+  /* Table (Slide 22) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: clamp(0.85rem, 1.22vw, 1.05rem);
+  }
+  th, td {
+    text-align: left;
+    padding: 0.62rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.78em;
+    letter-spacing: 0.08em;
+  }
+  td { color: #e2e8f0; }
+  a.prop-link {
+    color: #f8fafc;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(56, 189, 248, 0.55);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  a.prop-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .qr-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  }
+  .qr-card img {
+    display: block;
+    width: clamp(160px, 20vw, 220px);
+    height: clamp(160px, 20vw, 220px);
+  }
+  .qr-url {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0b1020;
+    text-decoration: none;
+  }
+
+  /* Controls & HUD */
+  .hud {
+    position: fixed;
+    bottom: 1rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: auto;
+  }
+
+  .hud-btn {
+    background: rgba(19, 27, 49, 0.85);
+    backdrop-filter: blur(8px);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 0.72rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .hud-btn:hover {
+    background: rgba(56, 189, 248, 0.18);
+    color: #ffffff;
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+  .hud-btn.active-toggle {
+    background: rgba(56, 189, 248, 0.25);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .counter {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 0.35rem 0.65rem;
+    background: rgba(19, 27, 49, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.25s ease;
+    z-index: 30;
+  }
+
+  /* Speaker notes drawer */
+  .notes-drawer {
+    position: fixed;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 3.6rem;
+    max-width: 960px;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 12px;
+    padding: 0.9rem 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    z-index: 25;
+    display: none;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  /* Overview grid modal */
+  .overview {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 10, 20, 0.96);
+    backdrop-filter: blur(10px);
+    z-index: 40;
+    padding: 2rem;
+    overflow-y: auto;
+    display: none;
+  }
+  .overview.open { display: block; }
+  .overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto 1.5rem;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .overview-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .overview-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .overview-card.current {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .overview-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+  .overview-title {
+    font-size: 0.98rem;
+    font-weight: 650;
+    color: #f8fafc;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1 -->
+  <section class="slide title-slide active" data-title="The Future of HTML" data-notes="Hi everyone! I've been building for the web since 1998, and HTML is finally catching up to how we actually build apps. Today isn't a tutorial on finished specs — it's a look at what HTML could feel like if a bunch of real, active proposals make it into browsers. The theme I want to leave you with: the future of HTML is declarative, fluid, and composable.">
+    <div class="slide-inner">
+      <h1>The Future of HTML</h1>
+      <p style="font-size:clamp(1.35rem, 2.3vw, 1.95rem); font-weight:750; color:var(--accent); letter-spacing:0.01em; margin-bottom:1rem;">Declarative · Fluid · Composable</p>
+      <p class="subtitle">What HTML could look like if today's proposals land.</p>
+      <p style="font-size:clamp(0.95rem, 1.3vw, 1.15rem); color:var(--text-muted); margin-top:2rem;">Noam Rosenthal · Chrome / Web Platform</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" data-title="How to Grow an HTML Feature" data-notes="Quick context if you haven't followed web standards before: this is honestly how new HTML happens — across Google, Mozilla, Apple, Igalia, Open UI, WICG, WHATWG, and CSSWG. It's messy, slow, and sometimes we get it wrong and try again. What I love about today's list is it comes from across the whole ecosystem, and the pieces actually fit together.">
+    <div class="slide-inner">
+      <h2>How to Grow an HTML Feature</h2>
+      <ol style="columns: 2; column-gap: 3rem; margin-top: 1rem;">
+        <li><strong>Hit a wall</strong></li>
+        <li><strong>Propose something</strong></li>
+        <li><strong>Argue</strong></li>
+        <li><strong>Don't burn out</strong></li>
+        <li><strong>Argue again</strong></li>
+        <li><strong>Standardize &amp; ship</strong></li>
+        <li><strong>Realize it was a mistake</strong></li>
+        <li><strong>Try better next time</strong></li>
+      </ol>
+      <div class="callout" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+        <span class="badge early">Early Ideas</span> →
+        <span class="badge incubation">Incubation</span> →
+        <span class="badge closer">In Development</span> →
+        <span class="badge shipped">Shipped</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" data-title="Why HTML Matters Now" data-notes="Let's address the obvious question: why care about HTML when AI writes websites and answers our questions? Because when someone does click through to a real page, their bar is higher and their patience is lower. And whether a human or an AI is writing the code, a stronger platform underneath means fewer bugs and accessibility that works out of the box.">
+    <div class="slide-inner">
+      <h2>Why HTML Matters Now</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. AI instead of browsing</h4>
+          <p>Less patience for slow, buggy pages.</p>
+        </div>
+        <div class="card">
+          <h4>2. AI building websites</h4>
+          <p>More glue code = more things that break.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Stronger platform. Fewer moving parts.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide" data-title="Let's Imagine HTML Mail" data-notes="Instead of five unrelated demos, let's build one app we all know: an inbox. Normally every bullet here means pulling in JavaScript and libraries. Let's see how far plain HTML could take us.">
+    <div class="slide-inner">
+      <h2>Let's Imagine "HTML Mail"</h2>
+      <div class="split-visual">
+        <div>
+          <ul>
+            <li>Loads fast, shares a sidebar, updates in place</li>
+            <li>Slide-out menu, swipe-to-archive, hover previews</li>
+            <li>Compose dialog with inline errors</li>
+            <li>Multiple languages</li>
+          </ul>
+          <div class="callout">
+            <strong>How far can we get with just HTML?</strong>
+          </div>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left">
+                <span class="mock-btn">☰</span>
+                <span>Inbox</span>
+                <span class="mock-pill">3</span>
+              </div>
+              <span class="mock-btn">+ Compose</span>
+            </div>
+            <div class="mock-search">🔍 Search mail…</div>
+            <div class="mock-list">
+              <div class="mock-row">
+                <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
+                <div class="mock-row-sub">Tomorrow's meetup slides</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                <div class="mock-row-sub">Lunch plans?</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-row-top"><strong>Maya</strong><span>1h</span></div>
+                <div class="mock-row-sub">Design review notes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide" data-title="Ch 1: Declarative Partial Updates" data-notes="Let's start with something already shipped in Chrome: Declarative Partial Updates, from Google in WICG. This is about the twilight zone — what happens before JavaScript even wakes up. You send the fast shell of the page immediately, with lightweight placeholders while the database does its work.">
+    <div class="slide-inner">
+      <h2>Declarative Partial Updates</h2>
+      <h3>
+        <span class="badge shipped">Shipped in Chrome</span>
+        <span class="badge credit">Google / WICG</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+          <p>Drop <strong>invisible placeholders</strong> so the page renders immediately:</p>
+<pre><code class="lang-html">&lt;main&gt;
+  &lt;h1&gt;Inbox &lt;span class="badge"&gt;&lt;?marker name="unread"&gt;&lt;/span&gt;&lt;/h1&gt;
+
+  &lt;section id="inbox"&gt;
+    &lt;?start name="messages"&gt;
+      &lt;p&gt;Loading messages…&lt;/p&gt;
+    &lt;?end&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left">
+                <span class="mock-btn">☰</span>
+                <span>Inbox</span>
+              </div>
+              <span class="mock-btn">+ Compose</span>
+            </div>
+            <div class="mock-list" style="padding-top:0.75rem;">
+              <div class="mock-loading-card">
+                Loading messages…
+                <div class="mock-skel"></div>
+                <div class="mock-skel" style="width:55%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Instant shell while slow DB queries run</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-title="Ch 1: Streaming Out of Order" data-notes="Later in the exact same HTTP response, the server streams &lt;template for=&quot;...&quot;&gt; chunks as data finishes loading. No JavaScript needed. Yes, &lt;?start&gt; and &lt;?end&gt; look a little weird — they aren't real elements, so they never add wrapper &lt;div&gt;s or break &lt;head&gt; or &lt;table&gt;.">
+    <div class="slide-inner">
+      <h2>Streaming Out of Order</h2>
+      <div class="split-visual">
+        <div>
+<pre><code class="lang-html">&lt;template for="unread"&gt;3&lt;/template&gt;
+
+&lt;template for="messages"&gt;
+  &lt;article class="row"&gt;Alex — Tomorrow's meetup&lt;/article&gt;
+  &lt;article class="row"&gt;Sam — Lunch plans?&lt;/article&gt;
+&lt;/template&gt;</code></pre>
+          <p>Same HTTP response · No wrapper <code>&lt;div&gt;</code>s · Works anywhere.</p>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left">
+                <span class="mock-btn">☰</span>
+                <span>Inbox</span>
+                <span class="mock-pill patched stream-badge">3</span>
+              </div>
+              <span class="mock-btn">+ Compose</span>
+            </div>
+            <div class="mock-list" style="padding-top:0.65rem;">
+              <div class="mock-stream-stage">
+                <div class="mock-stream-loading">
+                  <div class="mock-loading-card">
+                    Loading messages…
+                    <div class="mock-skel"></div>
+                    <div class="mock-skel" style="width:55%;"></div>
+                  </div>
+                </div>
+                <div class="mock-stream-rows">
+                  <div class="mock-row patched">
+                    <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
+                    <div class="mock-row-sub">Tomorrow's meetup</div>
+                  </div>
+                  <div class="mock-row patched">
+                    <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                    <div class="mock-row-sub">Lunch plans?</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Streamed chunks patch straight into place</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide" data-title="Ch 1: Declarative Fragment Includes" data-notes="Every beginner's very first HTML frustration is: 'Wait, I have to copy-paste my nav bar into every HTML file?!' Declarative Fragment Includes — still in incubation, building directly on top of the shipped partial-update primitive — solves that natively. Even better for production apps: your static shell and shared sidebar can be cached at the CDN while personalized fragments stream in parallel, with built-in sanitization for untrusted content.">
+    <div class="slide-inner">
+      <h2>Declarative Fragment Includes</h2>
+      <h3>
+        <span class="badge incubation">In incubation</span>
+        <span class="badge credit">Google / WICG</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+<pre><code class="lang-html">&lt;aside id="sidebar"&gt;
+  &lt;?start name="sidebar"&gt;…&lt;?end&gt;
+&lt;/aside&gt;
+
+&lt;template for="sidebar"
+          src="/fragments/sidebar.html"&gt;&lt;/template&gt;
+&lt;template for="messages"
+          src="/fragments/inbox.html"&gt;&lt;/template&gt;</code></pre>
+          <ul>
+            <li>No copy-pasting, no build step</li>
+            <li>Cache <code>sidebar.html</code> separately from <code>inbox.html</code></li>
+            <li>Parallel + built-in sanitization</li>
+          </ul>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div style="display:grid; grid-template-columns:0.44fr 0.56fr; min-height:205px;">
+              <div style="background:rgba(167,139,250,0.09); border-right:1.5px dashed var(--accent-2); padding:0.65rem;">
+                <div style="font-family:var(--font-mono); font-size:0.64rem; color:var(--accent-2); margin-bottom:0.45rem;">sidebar.html · CDN</div>
+                <div class="mock-drawer-item active"><span>Inbox</span><span>3</span></div>
+                <div class="mock-drawer-item"><span>Starred</span><span>2</span></div>
+                <div class="mock-drawer-item"><span>Sent</span></div>
+                <div class="mock-drawer-item"><span>Archive</span></div>
+              </div>
+              <div style="padding:0.65rem; background:rgba(52,211,153,0.05);">
+                <div style="font-family:var(--font-mono); font-size:0.64rem; color:var(--green); margin-bottom:0.45rem;">inbox.html · Fresh</div>
+                <div style="display:flex; flex-direction:column; gap:0.4rem;">
+                  <div class="mock-row patched"><div class="mock-row-top"><strong>Alex</strong><span>2m</span></div><div class="mock-row-sub">Meetup slides</div></div>
+                  <div class="mock-row patched"><div class="mock-row-top"><strong>Sam</strong><span>14m</span></div><div class="mock-row-sub">Lunch plans?</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Independent fragments fetched &amp; cached separately</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide" data-title="Ch 1: Declarative Partial Navigations" data-notes="Once the browser can patch markers declaratively, adding a simple partial boolean attribute to a &lt;form&gt; or &lt;a&gt; lets normal HTML navigations fetch patches instead of reloading the entire page. Same mental model, zero client-side router glue — and notice the search input keeps focus the whole time!">
+    <div class="slide-inner">
+      <h2>Declarative Partial Navigations</h2>
+      <h3>
+        <span class="badge early">Early incubation</span>
+        <span class="badge credit">Google / WICG</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+          <p>Submit a form or click a link — <strong>without reloading the whole page</strong>:</p>
+<pre><code class="lang-html">&lt;!-- Illustrative boolean attribute --&gt;
+&lt;form action="/inbox" partial&gt;
+  &lt;input type="search" name="q"
+         placeholder="Search mail…"&gt;
+  &lt;button&gt;Search&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;a href="/threads/42" partial&gt;
+  &lt;strong&gt;Alex&lt;/strong&gt; — Tomorrow's meetup
+&lt;/a&gt;</code></pre>
+          <p>Server returns the <strong>same <code>&lt;template for="..."&gt;</code> patches</strong> — focus &amp; scroll stay intact.</p>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox?q=meetup</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left">
+                <span class="mock-btn">☰</span>
+                <span>Inbox</span>
+              </div>
+              <span class="mock-btn">+ Compose</span>
+            </div>
+            <div class="mock-search-focused">
+              <span class="mock-search-left">🔍 <span class="mock-typed">meetup</span><span class="mock-caret"></span></span>
+              <span class="mock-focus-tag">Focused</span>
+            </div>
+            <div class="mock-list">
+              <div class="mock-row filter-keep">
+                <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
+                <div class="mock-row-sub">Tomorrow's meetup slides</div>
+              </div>
+              <div class="mock-row filter-drop">
+                <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                <div class="mock-row-sub">Lunch plans?</div>
+              </div>
+              <div class="mock-row filter-drop">
+                <div class="mock-row-top"><strong>Maya</strong><span>1h</span></div>
+                <div class="mock-row-sub">Design review notes</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Search input keeps focus while results patch in place</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide" data-title="Ch 2: Native Gestures & Interactions" data-notes="Notice the maturity gradient here too. We're starting with something already shipped, layering on features in development, and looking one step further into early incubation. Custom touch physics and hovercards in JS are notorious for breaking keyboard and screen-reader accessibility.">
+    <div class="slide-inner">
+      <h2>Native Gestures &amp; Interactions</h2>
+      <ol>
+        <li><strong>Slide-out folder menu</strong></li>
+        <li><strong>Swipe-to-archive</strong> on email rows</li>
+        <li><strong>Contact hover previews</strong> on sender names</li>
+      </ol>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.25rem;">
+        <span class="badge shipped">Command Invokers · Shipped</span>
+        <span class="badge closer">Overscroll Areas &amp; Interest Invokers · In Development</span>
+        <span class="badge early">Snap-to-Activate · Early incubation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide" data-title="Ch 2: Command Invokers + Overscroll Areas" data-notes="Huge shoutout here to Open UI — especially Keith Cirkel (Mozilla) and Luke Warlow (Igalia), alongside Google and cross-browser contributors — for Command Invokers (command and commandfor), and to Robert Flack, Vladimir Levin, and Mason Freed at Google with Open UI &amp; CSSWG for Overscroll Areas. Because the gesture and the button are paired natively, keyboard and screen-reader users aren't left behind.">
+    <div class="slide-inner">
+      <h2>Command Invokers + Overscroll Areas</h2>
+      <h3>
+        <span class="badge shipped">Command Invokers · Shipped</span>
+        <span class="badge closer">Overscroll Areas · In Development</span>
+        <span class="badge credit">Open UI, Mozilla, Igalia, Google, CSSWG</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+<pre><code class="lang-html">&lt;button commandfor="drawer"
+        command="toggle-overscroll"&gt;
+  ☰ Folders
+&lt;/button&gt;
+
+&lt;div id="app" overscrollcontainer&gt;
+  &lt;aside id="drawer" overscrollarea&gt;
+    &lt;template for="sidebar"
+              src="/fragments/sidebar.html"&gt;&lt;/template&gt;
+  &lt;/aside&gt;
+  &lt;main&gt;…&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+          <p>Swipe or click · Auto-<code>inert</code> when closed.</p>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left">
+                <span class="mock-btn" style="border-color:var(--accent); color:#fff;">☰ Folders</span>
+              </div>
+              <span style="font-size:0.74rem; color:var(--accent);">Swipe →</span>
+            </div>
+            <div class="mock-body-drawer">
+              <div class="mock-touch-dot drawer-dot"></div>
+              <div class="mock-drawer">
+                <div class="mock-drawer-item active"><span>Inbox</span><span>3</span></div>
+                <div class="mock-drawer-item"><span>Starred</span><span>2</span></div>
+                <div class="mock-drawer-item"><span>Sent</span></div>
+                <div class="mock-drawer-item"><span>Archive</span></div>
+              </div>
+              <div class="mock-dimmed">
+                <div class="mock-row"><div class="mock-row-top"><strong>Alex</strong><span>2m</span></div><div class="mock-row-sub">Tomorrow's meetup slides</div></div>
+                <div class="mock-row"><div class="mock-row-top"><strong>Sam</strong><span>14m</span></div><div class="mock-row-sub">Lunch plans?</div></div>
+                <div class="mock-row"><div class="mock-row-top"><strong>Maya</strong><span>1h</span></div><div class="mock-row-sub">Design review notes</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Native overscroll drawer + button parity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide" data-title="Ch 2: Swipe-to-Archive (Snap-to-Activate)" data-notes="Overscroll Areas today lets you reveal a panel, but doesn't declaratively trigger a button on swipe yet. Snap-to-activate — pioneered by David Baron at Google with Open UI, CSSWG, and ARIA — adds that boolean link on the button. Combined with partial, swiping left submits the archive form and patches the inbox — zero touch-tracking JS, and fully accessible by default.">
+    <div class="slide-inner">
+      <h2>Swipe-to-Archive</h2>
+      <h3>
+        <span class="badge early">Early incubation</span>
+        <span class="badge credit">Google (David Baron) / Open UI, CSSWG, ARIA</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+          <p>Add a <strong>boolean attribute on the button</strong> so swiping the overscroll area triggers it:</p>
+<pre><code class="lang-html">&lt;!-- Illustrative boolean attribute --&gt;
+&lt;article class="row" overscrollcontainer&gt;
+  &lt;a href="/threads/42" partial&gt;
+    &lt;strong&gt;Alex&lt;/strong&gt; — Tomorrow's meetup
+  &lt;/a&gt;
+
+  &lt;form action="/threads/42/archive"
+        method="post" partial overscrollarea&gt;
+    &lt;button activate-on-snap&gt;Archive&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/article&gt;</code></pre>
+          <p>Swipe triggers the real <code>&lt;button&gt;</code> · Accessible by default.</p>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left"><span>Inbox</span><span class="mock-pill">3</span></div>
+              <span style="font-size:0.74rem; color:var(--amber);">← Swipe row</span>
+            </div>
+            <div class="mock-list" style="padding-top:0.65rem;">
+              <div class="mock-swipe-wrap">
+                <div class="mock-touch-dot swipe-dot"></div>
+                <div class="mock-swipe-bg">Archive</div>
+                <div class="mock-swipe-row">
+                  <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
+                  <div class="mock-row-sub">Tomorrow's meetup</div>
+                </div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                <div class="mock-row-sub">Lunch plans?</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-row-top"><strong>Maya</strong><span>1h</span></div>
+                <div class="mock-row-sub">Design review notes</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Swiping left activates the Archive button</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide" data-title="Ch 2: Sender Previews (interestfor)" data-notes="Hovercards are everywhere — on sender names, mentions, and links — and almost always implemented with fragile JavaScript timers that break on keyboard or touch. Mason Freed at Google with Open UI is developing interestfor, which wires hover and focus interest directly to a popover=hint with built-in delays and accessibility.">
+    <div class="slide-inner">
+      <h2>Sender Previews with <code>interestfor</code></h2>
+      <h3>
+        <span class="badge closer">In Development</span>
+        <span class="badge credit">Google (Mason Freed) / Open UI</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+          <p><code>commandfor</code> handles clicks. <strong><code>interestfor</code></strong> handles hover &amp; keyboard focus:</p>
+<pre><code class="lang-html">&lt;a href="/users/alex" interestfor="alex-card"&gt;
+  Alex
+&lt;/a&gt;
+
+&lt;div id="alex-card" popover="hint"&gt;
+  &lt;strong&gt;Alex Rivera&lt;/strong&gt;&lt;br&gt;
+  alex@example.com
+&lt;/div&gt;</code></pre>
+          <p>Built-in hover &amp; focus delays · Dismisses cleanly · Zero JS.</p>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left"><span>Inbox</span><span class="mock-pill">3</span></div>
+              <span style="font-size:0.74rem; color:var(--accent);">Hover / Focus</span>
+            </div>
+            <div class="mock-list" style="padding-top:0.65rem;">
+              <div class="mock-row mock-hover-row" style="border-color:rgba(56,189,248,0.35);">
+                <svg class="mock-cursor" viewBox="0 0 24 24" fill="#ffffff" stroke="#0b1020" stroke-width="1.8">
+                  <path d="M4 2l14 10.5-6.2 1.2L9 20 4 2z"/>
+                </svg>
+                <div class="mock-row-top">
+                  <strong class="mock-hover-target">Alex</strong>
+                  <span>2m</span>
+                </div>
+                <div class="mock-row-sub">Tomorrow's meetup slides</div>
+                <div class="mock-hovercard">
+                  <div class="mock-avatar">AR</div>
+                  <div>
+                    <div style="font-weight:700; color:#fff; font-size:0.8rem;">Alex Rivera</div>
+                    <div style="font-size:0.72rem; color:var(--text-muted);">alex@example.com</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                <div class="mock-row-sub">Lunch plans?</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Native hovercard popover — no JS timers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13 -->
+  <section class="slide" data-title="Ch 3: Declarative Dialogs & Form Errors" data-notes="Opening and dismissing a modal dialog used to take a whole library — now commandfor, command=show-modal, and closedby=any handle it in three lines of HTML. Next comes the form inside it: why do developers still disable HTML's built-in validation with novalidate? Because browser error bubbles can't be placed in your layout or styled with CSS.">
+    <div class="slide-inner">
+      <h2>Compose Dialogs Without JS</h2>
+      <h3>
+        <span class="badge shipped">Command Invokers + closedby · Shipped</span>
+        <span class="badge credit">Open UI, Mozilla, Igalia, Google</span>
+      </h3>
+<pre><code class="lang-html">&lt;button commandfor="compose" command="show-modal"&gt;Compose&lt;/button&gt;
+
+&lt;dialog id="compose" closedby="any"&gt;
+  &lt;form action="/messages/send" method="post" partial&gt;…&lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+      <p>Closes on Escape or backdrop click — zero JS.</p>
+      <div class="callout">
+        <strong>Now, why does almost everyone disable form validation with <code>&lt;form novalidate&gt;</code>?</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14 -->
+  <section class="slide" data-title="Ch 3: Inline Errors with &lt;error&gt;" data-notes="Keith Cirkel at Mozilla has a super clean declarative proposal: the &lt;error for=&quot;...&quot;&gt; element. The browser fills in the localized validation message automatically, wires up accessibility, and lets CSS (:user-invalid::error) control when and how it appears. You can even include rich child content like help links inside &lt;error&gt;.">
+    <div class="slide-inner">
+      <h2>Inline Errors with <code>&lt;error&gt;</code></h2>
+      <h3>
+        <span class="badge early">Early proposal</span>
+        <span class="badge credit">Mozilla (Keith Cirkel)</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+<pre><code class="lang-html">&lt;form action="/messages/send" method="post" partial&gt;
+  &lt;label for="to"&gt;To&lt;/label&gt;
+  &lt;error for="to"&gt;&lt;/error&gt;
+  &lt;input id="to" name="to" type="email" required&gt;
+
+  &lt;label for="subject"&gt;Subject&lt;/label&gt;
+  &lt;error for="subject"&gt;&lt;/error&gt;
+  &lt;input id="subject" name="subject" required minlength="3"&gt;
+
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<pre><code class="lang-css">error { visibility: hidden; }
+:user-invalid::error { visibility: visible; }</code></pre>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox</span>
+            </div>
+            <div class="mock-header" style="opacity:0.45;">
+              <div class="mock-header-left">
+                <span class="mock-btn">☰</span>
+                <span>Inbox</span>
+                <span class="mock-pill">3</span>
+              </div>
+              <span class="mock-btn">+ Compose</span>
+            </div>
+            <div class="mock-modal-stage">
+              <div class="mock-modal-bg">
+                <div class="mock-row"><div class="mock-row-top"><strong>Alex</strong><span>2m</span></div><div class="mock-row-sub">Tomorrow's meetup slides</div></div>
+                <div class="mock-row"><div class="mock-row-top"><strong>Sam</strong><span>14m</span></div><div class="mock-row-sub">Lunch plans?</div></div>
+                <div class="mock-row"><div class="mock-row-top"><strong>Maya</strong><span>1h</span></div><div class="mock-row-sub">Design review notes</div></div>
+              </div>
+              <div class="mock-modal-card">
+                <div class="mock-modal-head">
+                  <span>New Message</span>
+                  <span style="color:var(--text-muted); font-size:0.72rem;">✕</span>
+                </div>
+                <div class="mock-form" style="padding:0.55rem 0.7rem; gap:0.45rem;">
+                  <div class="mock-field">
+                    <span class="mock-label">To</span>
+                    <div class="mock-error-msg">Please enter an email address.</div>
+                    <div class="mock-input invalid">alex-at-meetup</div>
+                  </div>
+                  <div class="mock-field">
+                    <span class="mock-label">Subject</span>
+                    <div class="mock-input valid">Tomorrow's meetup</div>
+                  </div>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <span class="mock-btn" style="background:var(--accent); color:#0b1020;">Send</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Compose dialog over HTML Mail — styled inline &lt;error&gt;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15 -->
+  <section class="slide" data-title="Ch 4: &quot;btw, I need it in Hebrew too&quot;" data-notes="True story: 20 years ago I was building a freelance website, almost completely done, and the client casually said, 'btw, I need it to also be in Hebrew.' Every real app eventually hits this wall — and localization isn't just word swaps, it's plurals, variables, and attributes.">
+    <div class="slide-inner">
+      <h2>"btw, I need it in Hebrew too"</h2>
+      <p class="subtitle">Freelance website, 20 years ago. Nearly done.</p>
+      <div class="callout">
+        Now we have a static shell, streamed fragments, and <code>&lt;error&gt;</code>s.<br>
+        Duplicate everything — or ship a JS translation library?
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15 -->
+  <section class="slide" data-title="Ch 4: DOM Localization" data-notes="Huge shoutout to Eemeli Aro and Mozilla for championing DOM Localization in WHATWG, building on years of battle-tested work in Firefox with Fluent and MessageFormat 2. The browser handles plurals, attributes, and text updates directly in the DOM.">
+    <div class="slide-inner">
+      <h2>DOM Localization</h2>
+      <h3>
+        <span class="badge incubation">Proposal / incubation</span>
+        <span class="badge credit">Mozilla (Eemeli Aro) / WHATWG</span>
+      </h3>
+      <div class="grid-2">
+        <div>
+<pre><code class="lang-html">&lt;head&gt;
+  &lt;link rel="localization"
+        href="/locales/{locale}/mail.ftl"&gt;
+&lt;/head&gt;
+
+&lt;button commandfor="drawer"
+        command="toggle-overscroll"
+        msg="folders-btn"&gt;
+  Folders
+&lt;/button&gt;
+
+&lt;span msg="unread-count"
+      msg-args='{"count": 3}'&gt;
+  3 unread messages
+&lt;/span&gt;</code></pre>
+        </div>
+        <div>
+<pre><code class="lang-fluent"># /locales/es/mail.ftl
+
+folders-btn = ☰ Carpetas
+
+unread-count = { $count -&gt;
+  [one] 1 mensaje sin leer
+ *[other] { $count } mensajes sin leer
+}</code></pre>
+          <p style="font-size:1.05rem; margin-top:0.5rem;">Plurals, variables, and attributes — natively.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17 -->
+  <section class="slide" data-title="Ch 4: It All Composes" data-notes="This is my favorite part — proposals from Mozilla (&lt;error&gt;, DOM Localization, Command Invokers) composing cleanly with partial updates, overscroll areas, and interestfor from Google, Igalia, and Open UI.">
+    <div class="slide-inner">
+      <h2>It All Composes</h2>
+      <div class="split-visual">
+        <div>
+          <ul>
+            <li><strong>Static shell</strong> stays cacheable across every language</li>
+            <li><strong>Streamed fragments</strong> &amp; <strong>includes</strong> translate as they arrive</li>
+            <li><strong><code>&lt;error&gt;</code> help text</strong> translates in place:</li>
+          </ul>
+<pre><code class="lang-html">&lt;error for="to"&gt;
+  &lt;a href="/help" msg="email-help-link"&gt;
+    Need help with addresses?
+  &lt;/a&gt;
+&lt;/error&gt;</code></pre>
+        </div>
+        <div>
+          <div class="mock-l10n-stage">
+            <!-- English state -->
+            <div class="app-mock mock-l10n-en">
+              <div class="mock-chrome">
+                <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                <span class="mock-url">htmlmail.app/inbox · EN</span>
+              </div>
+              <div class="mock-header">
+                <div class="mock-header-left">
+                  <span class="mock-btn">☰ Folders</span>
+                  <span>Inbox</span>
+                </div>
+                <span class="mock-btn">+ Compose</span>
+              </div>
+              <div style="padding:0.5rem 0.85rem 0.2rem; font-size:0.78rem; color:var(--accent); font-weight:700;">
+                3 unread messages
+              </div>
+              <div class="mock-list">
+                <div class="mock-row">
+                  <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
+                  <div class="mock-row-sub">Tomorrow's meetup slides</div>
+                </div>
+                <div class="mock-row">
+                  <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                  <div class="mock-row-sub">Lunch plans?</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spanish state -->
+            <div class="app-mock mock-l10n-es" style="border-color:rgba(167,139,250,0.45);">
+              <div class="mock-chrome">
+                <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                <span class="mock-url">htmlmail.app/inbox · ES</span>
+              </div>
+              <div class="mock-header">
+                <div class="mock-header-left">
+                  <span class="mock-btn" style="border-color:var(--accent-2); color:#ddd6fe;">☰ Carpetas</span>
+                  <span>Bandeja</span>
+                </div>
+                <span class="mock-btn" style="border-color:var(--accent-2); color:#ddd6fe;">+ Redactar</span>
+              </div>
+              <div style="padding:0.5rem 0.85rem 0.2rem; font-size:0.78rem; color:var(--green); font-weight:700;">
+                3 mensajes sin leer
+              </div>
+              <div class="mock-list">
+                <div class="mock-row">
+                  <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
+                  <div class="mock-row-sub">Tomorrow's meetup slides</div>
+                </div>
+                <div class="mock-row">
+                  <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                  <div class="mock-row-sub">Lunch plans?</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Same static HTML Mail shell — localized natively</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 18 -->
+  <section class="slide" data-title="HTML Mail — Working Before JS Even Loads" data-notes="Every one of these four areas used to mean a separate library and a pile of glue code. Now the whole baseline works before JavaScript even loads.">
+    <div class="slide-inner">
+      <h2>HTML Mail — Working Before JS Even Loads</h2>
+      <ol>
+        <li><strong>Partial Updates + Includes + <code>partial</code></strong> → Fast shell, streaming, in-place updates</li>
+        <li><strong>Commands + <code>interestfor</code> + Overscroll + Snap</strong> → Native gestures &amp; previews</li>
+        <li><strong><code>&lt;dialog closedby&gt;</code> + <code>&lt;error&gt;</code></strong> → Declarative modals &amp; inline errors</li>
+        <li><strong>DOM Localization</strong> → Plural-aware translations on a static shell</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SLIDE 19 -->
+  <section class="slide" data-title="What About JavaScript?" data-notes="HTML isn't replacing JavaScript. It's raising the floor so we stop rebuilding the same fragile UI primitives over and over — and so when someone opens a webpage, it just works.">
+    <div class="slide-inner">
+      <h2>What About JavaScript?</h2>
+      <p style="font-size:clamp(1.45rem, 2.4vw, 2.1rem); color:#ffffff; font-weight:750;">JS stops fighting the browser — and gets <em>promoted</em>.</p>
+      <ul>
+        <li><strong>Less:</strong> drawers, swipe physics, hover timers, form errors, string translation</li>
+        <li><strong>More:</strong> rich editors, offline sync, encryption, real product logic</li>
+      </ul>
+      <div class="callout">
+        <strong>The future of HTML is declarative, fluid, and composable</strong> — making the fast, accessible path the easiest path, for humans and AI alike.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 20 -->
+  <section class="slide" data-title="Where Things Stand Today" data-notes="Two of these are shipped today, two are in development, and the rest are active proposals where developer feedback genuinely shapes what ships. All the explainers are linked right here — scan the QR code on the next slide to grab them.">
+    <div class="slide-inner">
+      <h2>Where Things Stand Today</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Proposal (clickable links)</th>
+            <th>Status</th>
+            <th>Driven by / Venue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a class="prop-link" href="https://github.com/WICG/declarative-partial-updates/blob/main/patching-explainer.md" target="_blank" rel="noopener"><strong>Declarative Partial Updates</strong> ↗</a></td>
+            <td><span class="badge shipped">Shipped in Chrome</span></td>
+            <td><strong>Google</strong> / WICG</td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://open-ui.org/components/invokers.explainer/" target="_blank" rel="noopener"><strong>Command Invokers</strong> (<code>command</code>/<code>commandfor</code>) ↗</a></td>
+            <td><span class="badge shipped">Shipped</span></td>
+            <td><strong>Open UI</strong> (<strong>Mozilla</strong> / Keith Cirkel, <strong>Igalia</strong> / Luke Warlow, <strong>Google</strong>, et al.)</td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://open-ui.org/components/overscroll-actions.explainer/" target="_blank" rel="noopener"><strong>Overscroll Areas</strong> ↗</a></td>
+            <td><span class="badge closer">In Development</span></td>
+            <td><strong>Google</strong> (Robert Flack, Vladimir Levin, Mason Freed) / <strong>Open UI</strong> &amp; <strong>CSSWG</strong></td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://open-ui.org/components/interest-invokers.explainer/" target="_blank" rel="noopener"><strong>Interest Invokers</strong> (<code>interestfor</code>) ↗</a></td>
+            <td><span class="badge closer">In Development</span></td>
+            <td><strong>Google</strong> (Mason Freed) / <strong>Open UI</strong></td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://github.com/WICG/declarative-partial-updates/blob/main/fragment-include-explainer.md" target="_blank" rel="noopener"><strong>Declarative Fragment Includes</strong> ↗</a></td>
+            <td><span class="badge incubation">In incubation</span></td>
+            <td><strong>Google</strong> / WICG</td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://github.com/whatwg/proposal-dom-localization" target="_blank" rel="noopener"><strong>DOM Localization</strong> ↗</a></td>
+            <td><span class="badge incubation">Proposal / incubation</span></td>
+            <td><strong>Mozilla</strong> (Eemeli Aro) / <strong>WHATWG</strong></td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://github.com/WICG/declarative-partial-updates/blob/main/progressive-shell-explainer.md" target="_blank" rel="noopener"><strong>Declarative Partial Navigations</strong> (<code>partial</code>) ↗</a></td>
+            <td><span class="badge early">Early incubation</span></td>
+            <td><strong>Google</strong> / WICG</td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://github.com/WICG/declarative-partial-updates/blob/main/snap-to-activate-explainer.md" target="_blank" rel="noopener"><strong>Snap-to-Activate</strong> ↗</a></td>
+            <td><span class="badge early">Early incubation</span></td>
+            <td><strong>Google</strong> (David Baron) / <strong>WICG</strong>, <strong>Open UI</strong>, <strong>CSSWG</strong>, <strong>ARIA</strong></td>
+          </tr>
+          <tr>
+            <td><a class="prop-link" href="https://github.com/keithamus/mozilla-explainers/blob/forms/form-error-element.md" target="_blank" rel="noopener"><strong>The <code>&lt;error&gt;</code> Element</strong> ↗</a></td>
+            <td><span class="badge early">Early proposal</span></td>
+            <td><strong>Mozilla</strong> (Keith Cirkel)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 21 -->
+  <section class="slide title-slide" data-title="Questions?" data-notes="Open the floor for Q&A and discussion! Leave the QR code up so people can scan the slides and click all the proposal links.">
+    <div class="slide-inner">
+      <div class="split-visual" style="align-items:center;">
+        <div>
+          <h1>Questions?</h1>
+          <ol style="font-size:clamp(1.2rem, 1.9vw, 1.55rem); margin-top:1.25rem;">
+            <li>Which of these would delete the most code for you?</li>
+            <li>Which one is going to be Step 7 (a mistake we regret)?</li>
+            <li>What's still missing from HTML?</li>
+          </ol>
+          <p style="margin-top:1.75rem; color:var(--accent); font-weight:600;">Thanks!</p>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="qr-card">
+            <img src="qr.svg" alt="QR code for https://noamr.github.io/future-of-html/">
+            <a class="qr-url" href="https://noamr.github.io/future-of-html/" target="_blank" rel="noopener">noamr.github.io/future-of-html</a>
+          </div>
+          <div class="mock-caption" style="margin-top:0.65rem;">Scan for slides &amp; all proposal links</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Speaker Notes Drawer -->
+<div class="notes-drawer" id="notesDrawer">
+  <div class="notes-label">Speaker Notes (Press N to hide)</div>
+  <div id="notesText"></div>
+</div>
+
+<!-- Overview Modal -->
+<div class="overview" id="overview">
+  <div class="overview-header">
+    <h2 style="margin:0; font-size:1.5rem;">Slide Overview</h2>
+    <button class="hud-btn" id="closeOverview">Close (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<!-- HUD Controls -->
+<div class="hud">
+  <div class="hud-group">
+    <button class="hud-btn" id="prevBtn" title="Previous slide (←)">←</button>
+    <span class="counter" id="counter">1 / 21</span>
+    <button class="hud-btn" id="nextBtn" title="Next slide (→ or Space)">→</button>
+  </div>
+  <div class="hud-group">
+    <button class="hud-btn" id="notesBtn" title="Toggle speaker notes (N)">Notes (N)</button>
+    <button class="hud-btn" id="overviewBtn" title="Slide overview (O)">Grid (O)</button>
+    <button class="hud-btn" id="fsBtn" title="Fullscreen (F)">Fullscreen (F)</button>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const notesBtn = document.getElementById('notesBtn');
+    const overview = document.getElementById('overview');
+    const overviewGrid = document.getElementById('overviewGrid');
+
+    // Highlight key new/proposed attributes so they pop on a projector
+    const highlightAttrs = new Set([
+      'for', 'src', 'partial',
+      'commandfor', 'command', 'interestfor', 'popover',
+      'overscrollcontainer', 'overscrollarea',
+      'activate-on-snap', 'closedby',
+      'msg', 'msg-args'
+    ]);
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightHTML(raw) {
+      let out = '';
+      let i = 0;
+      const n = raw.length;
+      while (i < n) {
+        if (raw.startsWith('<!--', i)) {
+          const end = raw.indexOf('-->', i + 4);
+          const slice = end === -1 ? raw.slice(i) : raw.slice(i, end + 3);
+          out += `<span class="tok-comment">${escapeHtml(slice)}</span>`;
+          i += slice.length;
+        } else if (raw.startsWith('<?', i)) {
+          const end = raw.indexOf('>', i + 2);
+          const slice = end === -1 ? raw.slice(i) : raw.slice(i, end + 1);
+          out += `<span class="tok-pi">${escapeHtml(slice)}</span>`;
+          i += slice.length;
+        } else if (raw[i] === '<') {
+          const end = raw.indexOf('>', i + 1);
+          if (end === -1) { out += escapeHtml(raw.slice(i)); break; }
+          const tagContent = raw.slice(i + 1, end);
+          out += formatTag(tagContent);
+          i = end + 1;
+        } else {
+          const next = raw.indexOf('<', i);
+          const slice = next === -1 ? raw.slice(i) : raw.slice(i, next);
+          out += escapeHtml(slice);
+          i += slice.length;
+        }
+      }
+      return out;
+    }
+
+    function formatTag(content) {
+      const m = content.match(/^(\/?[\w-]+)([\s\S]*)$/);
+      if (!m) return `&lt;${escapeHtml(content)}&gt;`;
+      const tagName = m[1];
+      const tagCls = (tagName === 'error' || tagName === '/error') ? 'tok-hl' : 'tok-tag';
+      let rest = m[2];
+      rest = rest.replace(/([\w-]+)(?:=("[^"]*"|'[^']*'))?/g, (full, attr, val) => {
+        const cls = highlightAttrs.has(attr) ? 'tok-hl' : 'tok-attr';
+        if (val !== undefined) {
+          return `<span class="${cls}">${escapeHtml(attr)}</span>=<span class="tok-str">${escapeHtml(val)}</span>`;
+        }
+        return `<span class="${cls}">${escapeHtml(attr)}</span>`;
+      });
+      return `&lt;<span class="${tagCls}">${escapeHtml(tagName)}</span>${rest}&gt;`;
+    }
+
+    function highlightCSS(raw) {
+      return raw.split('\n').map(line => {
+        let esc = escapeHtml(line);
+        esc = esc.replace(/^([^{]+)(\{)/, '<span class="tok-hl">$1</span>$2');
+        esc = esc.replace(/([\w-]+)(\s*:\s*)([^;]+)(;)/g,
+          '<span class="tok-attr">$1</span>$2<span class="tok-str">$3</span>$4');
+        return esc;
+      }).join('\n');
+    }
+
+    function highlightFluent(raw) {
+      return raw.split('\n').map(line => {
+        if (line.trim().startsWith('#')) {
+          return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+        }
+        let esc = escapeHtml(line);
+        esc = esc.replace(/^([\w-]+)(\s*=)/, '<span class="tok-ftl-key">$1</span>$2');
+        esc = esc.replace(/(\$[\w-]+)/g, '<span class="tok-ftl-var">$1</span>');
+        esc = esc.replace(/(\*?\[[\w-]+\])/g, '<span class="tok-str">$1</span>');
+        return esc;
+      }).join('\n');
+    }
+
+    function highlightJS(raw) {
+      return raw.split('\n').map(line => {
+        if (line.trim().startsWith('//')) {
+          return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+        }
+        let esc = escapeHtml(line);
+        esc = esc.replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
+        esc = esc.replace(/\b(const|new|true|false)\b/g, '<span class="tok-attr">$1</span>');
+        esc = esc.replace(/\b(FormValidation)\b/g, '<span class="tok-hl">$1</span>');
+        return esc;
+      }).join('\n');
+    }
+
+    document.querySelectorAll('pre code.lang-html').forEach(el => {
+      el.innerHTML = highlightHTML(el.textContent);
+    });
+    document.querySelectorAll('pre code.lang-css').forEach(el => {
+      el.innerHTML = highlightCSS(el.textContent);
+    });
+    document.querySelectorAll('pre code.lang-js').forEach(el => {
+      el.innerHTML = highlightJS(el.textContent);
+    });
+    document.querySelectorAll('pre code.lang-fluent').forEach(el => {
+      el.innerHTML = highlightFluent(el.textContent);
+    });
+
+    // Build overview grid
+    slides.forEach((slide, idx) => {
+      const card = document.createElement('div');
+      card.className = 'overview-card';
+      card.innerHTML = `<div class="overview-num">${String(idx + 1).padStart(2, '0')}</div><div class="overview-title">${slide.dataset.title || 'Slide ' + (idx + 1)}</div>`;
+      card.addEventListener('click', () => {
+        goTo(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+
+    let current = 0;
+
+    function parseHash() {
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      if (m) {
+        const idx = parseInt(m[1], 10) - 1;
+        if (idx >= 0 && idx < slides.length) return idx;
+      }
+      return 0;
+    }
+
+    function goTo(idx) {
+      idx = Math.max(0, Math.min(slides.length - 1, idx));
+      current = idx;
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === current);
+        s.classList.toggle('prev', i < current);
+      });
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      notesText.textContent = slides[current].dataset.notes || '';
+      history.replaceState(null, '', `#slide-${current + 1}`);
+
+      Array.from(overviewGrid.children).forEach((c, i) => {
+        c.classList.toggle('current', i === current);
+      });
+    }
+
+    function toggleNotes() {
+      const open = notesDrawer.classList.toggle('open');
+      notesBtn.classList.toggle('active-toggle', open);
+    }
+
+    function toggleOverview(force) {
+      const open = force !== undefined ? force : !overview.classList.contains('open');
+      overview.classList.toggle('open', open);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+    notesBtn.addEventListener('click', toggleNotes);
+    document.getElementById('overviewBtn').addEventListener('click', () => toggleOverview());
+    document.getElementById('closeOverview').addEventListener('click', () => toggleOverview(false));
+    document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape') { toggleOverview(false); return; }
+      if (overview.classList.contains('open')) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === 'Home') {
+        goTo(0);
+      } else if (e.key === 'End') {
+        goTo(slides.length - 1);
+      } else if (e.key === 'n' || e.key === 'N') {
+        toggleNotes();
+      } else if (e.key === 'o' || e.key === 'O') {
+        toggleOverview();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    // Touch swipe navigation
+    let touchStartX = null;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+      touchStartX = null;
+    }, { passive: true });
+
+    window.addEventListener('hashchange', () => goTo(parseHash()));
+    goTo(parseHash());
+  })();
+</script>
+</body>
+</html>
