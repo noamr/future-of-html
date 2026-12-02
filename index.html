@@ -1210,7 +1210,10 @@
         <div>
           <p>Drop <strong>invisible placeholders</strong> so the page renders immediately:</p>
 <pre><code class="lang-html">&lt;main&gt;
-  &lt;h1&gt;Inbox &lt;span class="badge"&gt;&lt;?marker name="unread"&gt;&lt;/span&gt;&lt;/h1&gt;
+  &lt;h1&gt;
+    Inbox
+    &lt;span class="badge"&gt;&lt;?marker name="unread"&gt;&lt;/span&gt;
+  &lt;/h1&gt;
 
   &lt;section id="inbox"&gt;
     &lt;?start name="messages"&gt;
@@ -1255,8 +1258,8 @@
 <pre><code class="lang-html">&lt;template for="unread"&gt;3&lt;/template&gt;
 
 &lt;template for="messages"&gt;
-  &lt;article class="row"&gt;Alex — Tomorrow's meetup&lt;/article&gt;
-  &lt;article class="row"&gt;Sam — Lunch plans?&lt;/article&gt;
+  &lt;article&gt;Alex — Tomorrow's meetup&lt;/article&gt;
+  &lt;article&gt;Sam — Lunch plans?&lt;/article&gt;
 &lt;/template&gt;</code></pre>
           <p>Same HTTP response · No wrapper <code>&lt;div&gt;</code>s · Works anywhere.</p>
         </div>
@@ -1452,7 +1455,7 @@
 &lt;div id="app" overscrollcontainer&gt;
   &lt;aside id="drawer" overscrollarea&gt;
     &lt;template for="sidebar"
-              src="/fragments/sidebar.html"&gt;&lt;/template&gt;
+      src="/fragments/sidebar.html"&gt;&lt;/template&gt;
   &lt;/aside&gt;
   &lt;main&gt;…&lt;/main&gt;
 &lt;/div&gt;</code></pre>
@@ -1648,7 +1651,8 @@
 
   &lt;label for="subject"&gt;Subject&lt;/label&gt;
   &lt;error for="subject"&gt;&lt;/error&gt;
-  &lt;input id="subject" name="subject" required minlength="3"&gt;
+  &lt;input id="subject" name="subject"
+         required minlength="3"&gt;
 
   &lt;button&gt;Send&lt;/button&gt;
 &lt;/form&gt;</code></pre>

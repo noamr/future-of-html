@@ -65,7 +65,10 @@ Drop placeholders so the page renders right away:
 
 ```html
 <main>
-  <h1>Inbox <span class="badge"><?marker name="unread"></span></h1>
+  <h1>
+    Inbox
+    <span class="badge"><?marker name="unread"></span>
+  </h1>
 
   <section id="inbox">
     <?start name="messages">
