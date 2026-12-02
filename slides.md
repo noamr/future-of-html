@@ -360,7 +360,19 @@ unread-count = { $count ->
 
 ---
 
-## Slide 20: Where Things Stand Today
+## Slide 20: What About Frameworks?
+
+**Frameworks aren't the enemy — they're the R&D lab.**
+
+- They proved what the web actually needed (streaming, drawers, inline errors, i18n)
+- When HTML catches up, frameworks get **smaller, faster, and less brittle**
+- Sometimes you won't need one — and when you do, it stands on solid ground
+
+> **Speaker notes:** A lot of people hear "future of HTML" and think it's an anti-React talk. It's the opposite: frameworks did the hard work of figuring out what modern apps need. As HTML absorbs those primitives, frameworks get lighter and faster — and for simpler apps, you might not need one at all.
+
+---
+
+## Slide 21: Where Things Stand Today
 
 | Proposal | Status | Driven by / Venue |
 |---|---|---|
@@ -378,7 +390,7 @@ unread-count = { $count ->
 
 ---
 
-## Slide 21: Questions?
+## Slide 22: Questions?
 
 1. Which of these would delete the most code for you?
 2. Which one is going to be Step 7 (a mistake we regret)?
