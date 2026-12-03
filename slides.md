@@ -453,14 +453,14 @@ unread-count =
 
 ---
 
-## Slide 20: What About JavaScript?
+## Slide 20: What About JS?
 
-**JS stops fighting the browser — and gets *promoted*.**
+**Less boilerplate. More business logic.**
 
-- **Less:** drawers, swipe physics, hover timers, form errors, string translation
-- **More:** rich editors, offline sync, encryption, real product logic
+- **Less:** drawers, swipe physics, hover timers, form errors, string swaps
+- **More:** editors, offline sync, encryption, actual product logic
 
-**The future of HTML is declarative, fluid, and composable** — making the fast, accessible path the easiest path, for humans and AI alike.
+**The future of HTML is declarative, fluid, and composable.**
 
 > **Speaker notes:** HTML isn't replacing JavaScript. It's raising the floor so we stop rebuilding the same fragile UI primitives over and over — and so when someone opens a webpage, it just works.
 
