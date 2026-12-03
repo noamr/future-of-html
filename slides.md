@@ -453,28 +453,15 @@ unread-count =
 
 ---
 
-## Slide 20: What About JS?
+## What about JS?
 
-**Less boilerplate. More business logic.**
-
-- **Less:** drawers, swipe physics, hover timers, form errors, string swaps
-- **More:** editors, offline sync, encryption, actual product logic
-
-**The future of HTML is declarative, fluid, and composable.**
-
-> **Speaker notes:** HTML isn't replacing JavaScript. It's raising the floor so we stop rebuilding the same fragile UI primitives over and over — and so when someone opens a webpage, it just works.
+> **Speaker notes:** Less boilerplate, more business logic. Less time on drawers, swipe physics, hover timers, form errors, and string swaps; more time on editors, offline sync, encryption, and actual product logic. The future of HTML is declarative, fluid, and composable.
 
 ---
 
-## Slide 21: What About Frameworks?
+## What about frameworks?
 
-**Frameworks aren't the enemy — they're the R&D lab.**
-
-- They proved what the web actually needed (streaming, drawers, inline errors, i18n)
-- When HTML catches up, frameworks get **smaller, faster, and less brittle**
-- Sometimes you won't need one — and when you do, it stands on solid ground
-
-> **Speaker notes:** A lot of people hear "future of HTML" and think it's an anti-React talk. It's the opposite: frameworks did the hard work of figuring out what modern apps need. As HTML absorbs those primitives, frameworks get lighter and faster — and for simpler apps, you might not need one at all.
+> **Speaker notes:** Frameworks aren't the enemy — they're the R&D lab. They proved what modern apps need. As HTML catches up, frameworks get smaller, faster, and less brittle — and for simpler apps, you might not need one at all.
 
 ---
 
