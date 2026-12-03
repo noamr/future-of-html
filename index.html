@@ -2319,6 +2319,48 @@ unread-count =
     </div>
   </section>
 
+  <!-- SLIDE 23: What That Takes Today (package.json) -->
+  <section class="slide" data-title="What That Takes Today" data-notes="To build that exact same inbox today in a typical modern stack, you're pulling in roughly 8–10 packages — around 165 KB gzipped, over half a megabyte of JS parsed on the main thread — and you still have to wire up race conditions, hover timers, focus trapping, and form plumbing yourself.">
+    <div class="slide-inner">
+      <h2>What That Takes Today</h2>
+      <div class="split-visual" style="grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);">
+        <div>
+<pre style="margin:0; padding:0.95rem 1.2rem;"><code class="lang-js" style="font-size:clamp(0.78rem, 1.15vw, 0.98rem); line-height:1.48;">// package.json
+{
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@tanstack/react-query": "^5.60.0",
+    "framer-motion": "^11.15.0",
+    "@floating-ui/react": "^0.27.0",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "react-hook-form": "^7.54.0",
+    "zod": "^3.24.0",
+    "i18next": "^24.0.0",
+    "react-i18next": "^15.1.0"
+  }
+}</code></pre>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="card" style="border-color:rgba(251,113,133,0.45); background:rgba(251,113,133,0.07);">
+            <div style="font-family:var(--font-mono); font-size:clamp(2rem, 3.6vw, 3rem); font-weight:800; color:var(--rose); line-height:1.1;">~165 KB</div>
+            <div style="font-size:0.95rem; color:#fda4af; font-weight:600; margin-top:0.25rem;">min + gzipped (~550 KB parsed JS)</div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.35rem;">10 packages — before 1 line of email logic</div>
+          </div>
+          <div class="card">
+            <h4 style="font-size:1rem; margin-bottom:0.45rem;">Plus the glue you still write:</h4>
+            <ul style="margin:0 0 0 1.1rem; font-size:0.95rem; line-height:1.45;">
+              <li><code>AbortController</code> &amp; debounce races</li>
+              <li>Hover <code>setTimeout</code> state machines</li>
+              <li>Focus traps, <code>inert</code>, &amp; a11y parity</li>
+              <li><code>noValidate</code> form error plumbing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SLIDE 19 -->
   <section class="slide" data-title="HTML Mail — Working Before JS Even Loads" data-notes="Every one of these four areas used to mean a separate library and a pile of glue code. Now the whole baseline works before JavaScript even loads.">
     <div class="slide-inner">
@@ -2452,7 +2494,7 @@ unread-count =
 <div class="hud">
   <div class="hud-group">
     <button class="hud-btn" id="prevBtn" title="Previous slide (←)">←</button>
-    <span class="counter" id="counter">1 / 26</span>
+    <span class="counter" id="counter">1 / 27</span>
     <button class="hud-btn" id="nextBtn" title="Next slide (→ or Space)">→</button>
   </div>
   <div class="hud-group">

@@ -436,6 +436,33 @@ unread-count =
 
 ---
 
+## What That Takes Today
+
+```json
+// package.json (before writing a single line of email logic)
+{
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@tanstack/react-query": "^5.60.0",
+    "framer-motion": "^11.15.0",
+    "@floating-ui/react": "^0.27.0",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "react-hook-form": "^7.54.0",
+    "zod": "^3.24.0",
+    "i18next": "^24.0.0",
+    "react-i18next": "^15.1.0"
+  }
+}
+```
+
+**~165 KB min+gz** *(~550 KB parsed JS)*
+Plus the glue you still write: `AbortController` races, hover `setTimeout`s, focus traps & `inert`, `noValidate` plumbing.
+
+> **Speaker notes:** To build that exact same inbox today in a typical modern stack, you're pulling in roughly 8–10 packages — around 165 KB gzipped, over half a megabyte of JS parsed on the main thread — and you still have to wire up race conditions, hover timers, focus trapping, and form plumbing yourself.
+
+---
+
 ## Slide 19: HTML Mail — Working Before JS Even Loads
 
 1. **Partial Updates + Includes + `partial`** → Fast shell, streaming, in-place updates
