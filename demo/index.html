@@ -291,6 +291,26 @@
       display: flex;
       justify-content: space-between;
     }
+    #thread-pane:empty { display: none; }
+    .thread-view {
+      margin: 0 1rem 1rem;
+      padding: 0.9rem 1rem;
+      background: #0f172a;
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .thread-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      color: #fff;
+    }
+    article.row.selected { border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -331,6 +351,8 @@
         <section id="messages">
           <template src="fragments/inbox.html">Loading messages…</template>
         </section>
+
+        <section id="thread-pane"></section>
       </main>
     </div>
 

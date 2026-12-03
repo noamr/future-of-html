@@ -158,14 +158,36 @@
     handlePartialForm(form);
   });
 
+  // Partial link navigations: <a href="..." partial>
+  document.addEventListener('click', async (e) => {
+    const link = e.target.closest('a[partial]');
+    if (!link) return;
+    e.preventDefault();
+    const href = link.getAttribute('href');
+    const pane = document.getElementById('thread-pane');
+    if (!pane || !href) return;
+    document.querySelectorAll('#messages article.row.selected').forEach((r) => r.classList.remove('selected'));
+    const row = link.closest('article.row');
+    if (row) {
+      row.classList.add('selected');
+      row.dataset.unread = 'false';
+      row.querySelector('.unread-dot')?.remove();
+      updateUnreadCounts();
+    }
+    const res = await fetch(href);
+    pane.innerHTML = await res.text();
+  });
+
   // Auto-submitting inputs: <input autosubmit>
   let debounce;
-  document.addEventListener('input', (e) => {
+  function onAutoSubmit(e) {
     const input = e.target;
     if (!input.hasAttribute('autosubmit') || !input.form) return;
     clearTimeout(debounce);
     debounce = setTimeout(() => input.form.requestSubmit(), input.type === 'checkbox' ? 0 : 120);
-  });
+  }
+  document.addEventListener('input', onAutoSubmit);
+  document.addEventListener('change', onAutoSubmit);
 
   // 6. <error for="..."> polyfill (Mozilla / Keith Cirkel)
   function syncError(input) {
