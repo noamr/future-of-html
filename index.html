@@ -1639,13 +1639,16 @@
       <div class="split-visual">
         <div>
 <pre><code class="lang-html">&lt;aside id="sidebar"&gt;
-  &lt;?start name="sidebar"&gt;…&lt;?end&gt;
+  &lt;template src="/fragments/sidebar.html"&gt;
+    Loading folders…
+  &lt;/template&gt;
 &lt;/aside&gt;
 
-&lt;template for="sidebar"
-          src="/fragments/sidebar.html"&gt;&lt;/template&gt;
-&lt;template for="messages"
-          src="/fragments/inbox.html"&gt;&lt;/template&gt;</code></pre>
+&lt;main&gt;
+  &lt;template src="/fragments/inbox.html"&gt;
+    Loading messages…
+  &lt;/template&gt;
+&lt;/main&gt;</code></pre>
           <ul>
             <li>No copy-pasta, no build</li>
             <li>Cache separately</li>
@@ -1841,8 +1844,8 @@
 
 &lt;div id="app" overscrollcontainer&gt;
   &lt;aside id="drawer" overscrollarea&gt;
-    &lt;template for="sidebar"
-      src="/fragments/sidebar.html"&gt;&lt;/template&gt;
+    &lt;template src="/fragments/sidebar.html"&gt;
+    &lt;/template&gt;
   &lt;/aside&gt;
   &lt;main&gt;…&lt;/main&gt;
 &lt;/div&gt;</code></pre>
@@ -2249,7 +2252,7 @@ unread-count = { $count -&gt;
 
   &lt;div id="app" overscrollcontainer&gt;
     &lt;aside id="drawer" overscrollarea&gt;
-      &lt;?start name="sidebar"&gt;…&lt;?end&gt;
+      &lt;template src="/fragments/sidebar.html"&gt;&lt;/template&gt;
     &lt;/aside&gt;
     &lt;main&gt;
       &lt;form action="/inbox" partial&gt;
@@ -2257,14 +2260,11 @@ unread-count = { $count -&gt;
         &lt;input type="checkbox" name="unread"
                autosubmit&gt;
       &lt;/form&gt;
-      &lt;?start name="messages"&gt;Loading…&lt;?end&gt;
+      &lt;template src="/fragments/inbox.html"&gt;
+        Loading…
+      &lt;/template&gt;
     &lt;/main&gt;
   &lt;/div&gt;
-
-  &lt;template for="sidebar"
-    src="/fragments/sidebar.html"&gt;&lt;/template&gt;
-  &lt;template for="messages"
-    src="/fragments/inbox.html"&gt;&lt;/template&gt;
 &lt;/body&gt;</code></pre>
         </div>
         <div>

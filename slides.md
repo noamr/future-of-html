@@ -106,11 +106,16 @@ Same HTTP response · No wrapper `<div>`s · Works anywhere.
 
 ```html
 <aside id="sidebar">
-  <?start name="sidebar">…<?end>
+  <template src="/fragments/sidebar.html">
+    Loading folders…
+  </template>
 </aside>
 
-<template for="sidebar" src="/fragments/sidebar.html"></template>
-<template for="messages" src="/fragments/inbox.html"></template>
+<main>
+  <template src="/fragments/inbox.html">
+    Loading messages…
+  </template>
+</main>
 ```
 
 - No copy-pasta, no build
@@ -194,7 +199,7 @@ What we expect in a modern inbox:
 
 <div id="app" overscrollcontainer>
   <aside id="drawer" overscrollarea>
-    <template for="sidebar" src="/fragments/sidebar.html"></template>
+    <template src="/fragments/sidebar.html"></template>
   </aside>
 
   <main>…</main>
@@ -374,19 +379,16 @@ unread-count = { $count ->
 
   <div id="app" overscrollcontainer>
     <aside id="drawer" overscrollarea>
-      <?start name="sidebar">…<?end>
+      <template src="/fragments/sidebar.html"></template>
     </aside>
     <main>
       <form action="/inbox" partial>
         <input type="search" name="q" autosubmit>
         <input type="checkbox" name="unread" autosubmit>
       </form>
-      <?start name="messages">Loading…<?end>
+      <template src="/fragments/inbox.html">Loading…</template>
     </main>
   </div>
-
-  <template for="sidebar" src="/fragments/sidebar.html"></template>
-  <template for="messages" src="/fragments/inbox.html"></template>
 </body>
 ```
 
