@@ -2139,18 +2139,18 @@
   </section>
 
   <!-- SLIDE 15 -->
-  <section class="slide" data-title="Ch 4: DOM Localization" data-notes="Huge shoutout to Eemeli Aro and Mozilla for championing DOM Localization in WHATWG, building on years of battle-tested work in Firefox with Fluent and MessageFormat 2. The browser handles plurals, attributes, and text updates directly in the DOM.">
+  <section class="slide" data-title="Ch 4: DOM Localization" data-notes="Shoutout to Eemeli Aro and Mozilla for DOM Localization in WHATWG — inspired by Firefox's Fluent, but standardized on Unicode MessageFormat 2 and W3C i18n message resources (.msg strawman). Plurals, variables, and even aria-label/title attributes are handled directly in the DOM.">
     <div class="slide-inner">
       <h2>DOM Localization</h2>
       <h3>
         <span class="badge incubation">Proposal / incubation</span>
-        <span class="badge credit">Mozilla (Eemeli Aro) / WHATWG</span>
+        <span class="badge credit">Mozilla (Eemeli Aro) / WHATWG · Unicode MessageFormat 2</span>
       </h3>
       <div class="grid-2">
         <div>
 <pre><code class="lang-html">&lt;head&gt;
-  &lt;link rel="localization"
-        href="/locales/{locale}/mail.ftl"&gt;
+  &lt;link rel="messages"
+        href="/locales/{locale}/mail.msg"&gt;
 &lt;/head&gt;
 
 &lt;button commandfor="drawer"
@@ -2160,20 +2160,21 @@
 &lt;/button&gt;
 
 &lt;span msg="unread-count"
-      msg-args='{"count": 3}'&gt;
+      msg-count="3"&gt;
   3 unread messages
 &lt;/span&gt;</code></pre>
         </div>
         <div>
-<pre><code class="lang-fluent"># /locales/es/mail.ftl
+<pre><code class="lang-fluent"># /locales/es/mail.msg
 
 folders-btn = ☰ Carpetas
 
-unread-count = { $count -&gt;
-  [one] 1 mensaje sin leer
- *[other] { $count } mensajes sin leer
-}</code></pre>
-          <p style="font-size:1.05rem; margin-top:0.5rem;">Plurals, variables, and attributes — natively.</p>
+unread-count =
+  .input {$count :number}
+  .match $count
+  one {{1 mensaje sin leer}}
+  *   {{{$count} mensajes sin leer}}</code></pre>
+          <p style="font-size:1.05rem; margin-top:0.5rem;">Unicode MessageFormat 2 — plurals, variables, and attributes natively.</p>
         </div>
       </div>
     </div>
@@ -2268,8 +2269,8 @@ unread-count = { $count -&gt;
         <div>
 <pre style="margin:0; padding:0.85rem 1rem;"><code class="lang-html" style="font-size:clamp(0.72rem, 1.02vw, 0.88rem); line-height:1.42;">&lt;!-- index.html (static shell) --&gt;
 &lt;head&gt;
-  &lt;link rel="localization"
-        href="/locales/{locale}/mail.ftl"&gt;
+  &lt;link rel="messages"
+        href="/locales/{locale}/mail.msg"&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;button commandfor="drawer"
@@ -2513,7 +2514,7 @@ unread-count = { $count -&gt;
       'commandfor', 'command', 'interestfor', 'popover',
       'overscrollcontainer', 'overscrollarea',
       'activate-on-snap', 'closedby',
-      'msg', 'msg-args'
+      'msg', 'msg-count'
     ]);
 
     function escapeHtml(str) {

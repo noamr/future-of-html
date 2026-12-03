@@ -353,28 +353,29 @@ Duplicate everything — or ship a JS translation library?
 
 ```html
 <head>
-  <link rel="localization" href="/locales/{locale}/mail.ftl">
+  <link rel="messages" href="/locales/{locale}/mail.msg">
 </head>
 
 <button commandfor="drawer" command="toggle-overscroll" msg="folders-btn">
   Folders
 </button>
 
-<span msg="unread-count" msg-args='{"count": 3}'>
+<span msg="unread-count" msg-count="3">
   3 unread messages
 </span>
 ```
 
-```fluent
-# /locales/es/mail.ftl
+```ini
+# /locales/es/mail.msg (Unicode MessageFormat 2)
 folders-btn = ☰ Carpetas
-unread-count = { $count ->
-  [one] 1 mensaje sin leer
- *[other] { $count } mensajes sin leer
-}
+unread-count =
+  .input {$count :number}
+  .match $count
+  one {{1 mensaje sin leer}}
+  *   {{{$count} mensajes sin leer}}
 ```
 
-> **Speaker notes:** Shoutout to Eemeli Aro and Mozilla for DOM Localization in WHATWG, building on Firefox's Fluent and Unicode MessageFormat 2. Plurals, variables, and attributes — handled directly in the DOM.
+> **Speaker notes:** Shoutout to Eemeli Aro and Mozilla for DOM Localization in WHATWG — inspired by Firefox's Fluent, but standardized on Unicode MessageFormat 2 and W3C i18n message resources (`.msg` strawman). Plurals, variables, and even `aria-label`/`title` attributes are handled directly in the DOM.
 
 ---
 
@@ -399,7 +400,7 @@ unread-count = { $count ->
 ```html
 <!-- index.html (static, cacheable shell) -->
 <head>
-  <link rel="localization" href="/locales/{locale}/mail.ftl">
+  <link rel="messages" href="/locales/{locale}/mail.msg">
 </head>
 <body>
   <button commandfor="drawer" command="toggle-overscroll" msg="folders">Folders</button>
