@@ -480,6 +480,27 @@ Plus the glue you still write: `AbortController` races, hover `setTimeout`s, foc
 
 ---
 
+## Same Tools — On the Server or Worker
+
+```js
+// Server / Service Worker (TypeScript, JSX, Zod)
+const Mail = z.object({
+  to: z.string().email(),
+  subject: z.string().min(3),
+});
+
+// Emits HTML patches + declarative constraints
+stream(<InboxPatch messages={rows} schema={Mail} />);
+```
+
+→ Browser receives plain HTML: `<template for="...">`, `<input type="email" required>`, `<error for="to">`.
+
+**Keep JSX, TypeScript, and Zod for DX — ship plain HTML to the user.**
+
+> **Speaker notes:** You don't have to give up JSX, TypeScript, or Zod! They just move to the server or a Service Worker — generating HTML patches and compiling your Zod schemas into declarative HTML validation attributes, while the browser gets fast, zero-glue HTML.
+
+---
+
 ## Slide 22: Where Things Stand Today
 
 | Proposal | Status | Driven by / Venue |

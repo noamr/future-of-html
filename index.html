@@ -2374,10 +2374,51 @@ unread-count =
     </div>
   </section>
 
-  <!-- SLIDE 24 -->
+  <!-- SLIDE 25 -->
   <section class="slide title-slide" data-title="What about JS &amp; frameworks?" data-notes="Less boilerplate, more business logic. Frameworks aren't the enemy — they're the R&amp;D lab that proved what modern apps need. As HTML catches up, frameworks get smaller, faster, and less brittle — and for simpler apps, you might not need one at all. The future of HTML is declarative, fluid, and composable.">
     <div class="slide-inner">
       <h1>What about JS &amp; frameworks?</h1>
+    </div>
+  </section>
+
+  <!-- SLIDE 26: Same Tools — Server & Worker -->
+  <section class="slide" data-title="Same Tools — Server &amp; Worker" data-notes="You don't have to give up JSX, TypeScript, or Zod! They just move to the server or a Service Worker — generating HTML patches and compiling your Zod schemas into declarative HTML validation attributes, while the browser gets fast, zero-glue HTML.">
+    <div class="slide-inner">
+      <h2>Same Tools — Server or Service Worker</h2>
+      <div class="grid-2" style="align-items:stretch; gap:1.25rem; margin-top:1rem;">
+        <div class="card" style="border-color:rgba(167,139,250,0.4); display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <strong style="color:var(--accent-2); font-size:0.95rem;">Server / Service Worker</strong>
+            <span class="badge incubation">TS · JSX · Zod</span>
+          </div>
+<pre style="margin:0; flex:1; padding:0.85rem 1rem;"><code class="lang-js" style="font-size:clamp(0.76rem, 1.08vw, 0.94rem); line-height:1.48;">// Schema + components stay in JS
+const Mail = z.object({
+  to: z.string().email(),
+  subject: z.string().min(3),
+});
+
+// Stream HTML patches &amp; rules
+stream(&lt;ComposeForm schema={Mail} /&gt;);</code></pre>
+        </div>
+
+        <div class="card" style="border-color:rgba(52,211,153,0.4); display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <strong style="color:var(--green); font-size:0.95rem;">Browser</strong>
+            <span class="badge shipped">0 KB UI glue</span>
+          </div>
+<pre style="margin:0; flex:1; padding:0.85rem 1rem;"><code class="lang-html" style="font-size:clamp(0.76rem, 1.08vw, 0.94rem); line-height:1.48;">&lt;!-- Plain declarative HTML --&gt;
+&lt;template for="messages"&gt;…&lt;/template&gt;
+
+&lt;error for="to"&gt;&lt;/error&gt;
+&lt;input id="to" type="email" required&gt;
+
+&lt;error for="subject"&gt;&lt;/error&gt;
+&lt;input id="subject" required minlength="3"&gt;</code></pre>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:1.15rem;">
+        <strong>Keep JSX, TypeScript, and Zod for DX — ship plain HTML to the user.</strong>
+      </div>
     </div>
   </section>
 
@@ -2494,7 +2535,7 @@ unread-count =
 <div class="hud">
   <div class="hud-group">
     <button class="hud-btn" id="prevBtn" title="Previous slide (←)">←</button>
-    <span class="counter" id="counter">1 / 27</span>
+    <span class="counter" id="counter">1 / 28</span>
     <button class="hud-btn" id="nextBtn" title="Next slide (→ or Space)">→</button>
   </div>
   <div class="hud-group">
