@@ -145,7 +145,31 @@ Server returns the same `<template for="...">` patches — focus and scroll stay
 
 ---
 
-## Slide 9: Chapter 2 — Native Gestures & Interactions
+## Slide 9: Auto-Submitting Inputs
+
+*(Early idea · WICG & WHATWG)*
+
+Skip the "Submit" button — add a boolean attribute right on the `<input>`:
+
+```html
+<!-- Illustrative boolean attribute -->
+<form action="/inbox" partial>
+  <input type="search" name="q"
+         placeholder="Search mail…" autosubmit>
+  <label>
+    <input type="checkbox" name="unread" autosubmit>
+    Unread only
+  </label>
+</form>
+```
+
+Toggle a filter or type a query → submits automatically, cancels stale requests, patches in place.
+
+> **Speaker notes:** Pair `partial` with a simple boolean `autosubmit` attribute on an input — like an "Unread only" checkbox or a search box. Toggle the checkbox and the form submits automatically, cancels any outdated in-flight request, and patches the inbox without a Submit button or a line of JS.
+
+---
+
+## Slide 10: Chapter 2 — Native Gestures & Interactions
 
 What we expect in a modern inbox:
 
@@ -354,7 +378,8 @@ unread-count = { $count ->
     </aside>
     <main>
       <form action="/inbox" partial>
-        <input type="search" name="q">
+        <input type="search" name="q" autosubmit>
+        <input type="checkbox" name="unread" autosubmit>
       </form>
       <?start name="messages">Loading…<?end>
     </main>
@@ -438,6 +463,7 @@ unread-count = { $count ->
 | [**Declarative Fragment Includes**](https://github.com/WICG/declarative-partial-updates/blob/main/fragment-include-explainer.md) | In incubation | **Google** / WICG |
 | [**DOM Localization**](https://github.com/whatwg/proposal-dom-localization) | Proposal / incubation | **Mozilla** (Eemeli Aro) / **WHATWG** |
 | [**Declarative Partial Navigations**](https://github.com/WICG/declarative-partial-updates/blob/main/progressive-shell-explainer.md) (`partial`) | Early incubation | **Google** / WICG |
+| [**Auto-Submitting Inputs**](https://github.com/WICG/declarative-partial-updates/issues/32) (`autosubmit`) | Early idea | **WICG** & **WHATWG** community |
 | [**Snap-to-Activate**](https://github.com/WICG/declarative-partial-updates/blob/main/snap-to-activate-explainer.md) | Early incubation | **Google** (David Baron) / **WICG**, **Open UI**, **CSSWG**, **ARIA** |
 | [**The `<error>` Element**](https://github.com/keithamus/mozilla-explainers/blob/forms/form-error-element.md) | Early proposal | **Mozilla** (Keith Cirkel) |
 

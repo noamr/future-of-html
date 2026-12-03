@@ -528,7 +528,69 @@
     44%, 80%  { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; border-width: 0; overflow: hidden; }
     90%, 100% { opacity: 1; max-height: 64px; padding-top: 0.58rem; padding-bottom: 0.58rem; }
   }
-  /* Compose modal over HTML Mail inbox (Slide 14) */
+  /* Animated autosubmit checkbox (Slide 9) */
+  .mock-filter-bar {
+    margin: 0.55rem 0.85rem 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .mock-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: #172036;
+    border: 1.5px solid var(--border);
+    color: #cbd5e1;
+  }
+  .slide.active .mock-chip.auto-chip {
+    animation: chipToggle 4.8s ease infinite;
+  }
+  @keyframes chipToggle {
+    0%, 20%   { background: #172036; border-color: var(--border); color: #cbd5e1; }
+    28%, 74%  { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: #ffffff; }
+    84%, 100% { background: #172036; border-color: var(--border); color: #cbd5e1; }
+  }
+  .mock-check {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1.5px solid #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: transparent;
+  }
+  .slide.active .mock-check.auto-check {
+    animation: checkToggle 4.8s ease infinite;
+  }
+  @keyframes checkToggle {
+    0%, 20%   { background: transparent; border-color: #64748b; color: transparent; }
+    28%, 74%  { background: var(--accent); border-color: var(--accent); color: #0b1020; }
+    84%, 100% { background: transparent; border-color: #64748b; color: transparent; }
+  }
+  .slide.active .mock-row.read-row {
+    animation: readRowDrop 4.8s ease infinite;
+  }
+  @keyframes readRowDrop {
+    0%, 26%   { opacity: 0.65; max-height: 64px; padding-top: 0.58rem; padding-bottom: 0.58rem; }
+    36%, 74%  { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; border-width: 0; overflow: hidden; }
+    84%, 100% { opacity: 0.65; max-height: 64px; padding-top: 0.58rem; padding-bottom: 0.58rem; }
+  }
+  .mock-unread-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 0.35rem;
+    vertical-align: middle;
+  }
   .mock-modal-stage {
     position: relative;
     min-height: 215px;
@@ -1681,6 +1743,70 @@
   </section>
 
   <!-- SLIDE 9 -->
+  <section class="slide" data-title="Ch 1: Auto-Submitting Inputs (autosubmit)" data-notes="Pair partial with a simple boolean autosubmit attribute on an input — like an 'Unread only' checkbox or a search box. Toggle the checkbox and the form submits automatically, cancels any outdated in-flight request, and patches the inbox without a Submit button or a line of JS.">
+    <div class="slide-inner">
+      <h2>Auto-Submitting Inputs</h2>
+      <h3>
+        <span class="badge early">Early idea</span>
+        <span class="badge credit">WICG &amp; WHATWG</span>
+      </h3>
+      <div class="split-visual">
+        <div>
+          <p>Skip the "Submit" button — add a boolean attribute right on the <code>&lt;input&gt;</code>:</p>
+<pre><code class="lang-html">&lt;!-- Illustrative boolean attribute --&gt;
+&lt;form action="/inbox" partial&gt;
+  &lt;input type="search" name="q"
+         placeholder="Search mail…"
+         autosubmit&gt;
+  &lt;label&gt;
+    &lt;input type="checkbox" name="unread"
+           autosubmit&gt;
+    Unread only
+  &lt;/label&gt;
+&lt;/form&gt;</code></pre>
+          <p>Toggle a filter → submits automatically, cancels stale requests, patches in place.</p>
+        </div>
+        <div>
+          <div class="app-mock">
+            <div class="mock-chrome">
+              <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+              <span class="mock-url">htmlmail.app/inbox?unread=on</span>
+            </div>
+            <div class="mock-header">
+              <div class="mock-header-left">
+                <span class="mock-btn">☰</span>
+                <span>Inbox</span>
+              </div>
+              <span class="mock-btn">+ Compose</span>
+            </div>
+            <div class="mock-filter-bar">
+              <span class="mock-chip auto-chip">
+                <span class="mock-check auto-check">✓</span>
+                Unread only
+              </span>
+            </div>
+            <div class="mock-list">
+              <div class="mock-row">
+                <div class="mock-row-top"><strong><span class="mock-unread-dot"></span>Alex</strong><span>2m</span></div>
+                <div class="mock-row-sub">Tomorrow's meetup slides</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-row-top"><strong><span class="mock-unread-dot"></span>Sam</strong><span>14m</span></div>
+                <div class="mock-row-sub">Lunch plans?</div>
+              </div>
+              <div class="mock-row read-row">
+                <div class="mock-row-top"><span style="font-weight:600; color:#94a3b8;">Maya</span><span>1h</span></div>
+                <div class="mock-row-sub">Design review notes</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption">Checkbox toggles → patches inbox without a Submit button</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
   <section class="slide" data-title="Ch 2: Native Gestures & Interactions" data-notes="Notice the maturity gradient here too. We're starting with something already shipped, layering on features in development, and looking one step further into early incubation. Custom touch physics and hovercards in JS are notorious for breaking keyboard and screen-reader accessibility.">
     <div class="slide-inner">
       <h2>Native Gestures &amp; Interactions</h2>
@@ -2127,7 +2253,9 @@ unread-count = { $count -&gt;
     &lt;/aside&gt;
     &lt;main&gt;
       &lt;form action="/inbox" partial&gt;
-        &lt;input type="search" name="q"&gt;
+        &lt;input type="search" name="q" autosubmit&gt;
+        &lt;input type="checkbox" name="unread"
+               autosubmit&gt;
       &lt;/form&gt;
       &lt;?start name="messages"&gt;Loading…&lt;?end&gt;
     &lt;/main&gt;
@@ -2263,6 +2391,11 @@ unread-count = { $count -&gt;
             <td><strong>Google</strong> / WICG</td>
           </tr>
           <tr>
+            <td><a class="prop-link" href="https://github.com/WICG/declarative-partial-updates/issues/32" target="_blank" rel="noopener"><strong>Auto-Submitting Inputs</strong> (<code>autosubmit</code>) ↗</a></td>
+            <td><span class="badge early">Early idea</span></td>
+            <td><strong>WICG</strong> &amp; <strong>WHATWG</strong> community</td>
+          </tr>
+          <tr>
             <td><a class="prop-link" href="https://github.com/WICG/declarative-partial-updates/blob/main/snap-to-activate-explainer.md" target="_blank" rel="noopener"><strong>Snap-to-Activate</strong> ↗</a></td>
             <td><span class="badge early">Early incubation</span></td>
             <td><strong>Google</strong> (David Baron) / <strong>WICG</strong>, <strong>Open UI</strong>, <strong>CSSWG</strong>, <strong>ARIA</strong></td>
@@ -2322,7 +2455,7 @@ unread-count = { $count -&gt;
 <div class="hud">
   <div class="hud-group">
     <button class="hud-btn" id="prevBtn" title="Previous slide (←)">←</button>
-    <span class="counter" id="counter">1 / 23</span>
+    <span class="counter" id="counter">1 / 24</span>
     <button class="hud-btn" id="nextBtn" title="Next slide (→ or Space)">→</button>
   </div>
   <div class="hud-group">
@@ -2347,7 +2480,7 @@ unread-count = { $count -&gt;
 
     // Highlight key new/proposed attributes so they pop on a projector
     const highlightAttrs = new Set([
-      'for', 'src', 'partial',
+      'for', 'src', 'partial', 'autosubmit',
       'commandfor', 'command', 'interestfor', 'popover',
       'overscrollcontainer', 'overscrollarea',
       'activate-on-snap', 'closedby',
