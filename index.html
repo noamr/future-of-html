@@ -2023,7 +2023,7 @@
   </section>
 
   <!-- SLIDE 13 -->
-  <section class="slide" data-title="Ch 3: Declarative Dialogs & Form Errors" data-notes="Opening and dismissing a modal dialog used to take a whole library — now commandfor, command=show-modal, and closedby=any handle it in three lines of HTML. Next comes the form inside it: why do developers still disable HTML's built-in validation with novalidate? Because browser error bubbles can't be placed in your layout or styled with CSS.">
+  <section class="slide" data-title="Ch 3: Declarative Dialogs" data-notes="Opening and dismissing a modal used to mean installing a library — now commandfor, command=show-modal, and closedby=any handle it in three lines of HTML.">
     <div class="slide-inner">
       <h2>Compose Dialogs Without JS</h2>
       <h3>
@@ -2036,9 +2036,6 @@
   &lt;form action="/messages/send" method="post" partial&gt;…&lt;/form&gt;
 &lt;/dialog&gt;</code></pre>
       <p>Closes on Escape or backdrop click — zero JS.</p>
-      <div class="callout">
-        <strong>Now, why does almost everyone disable form validation with <code>&lt;form novalidate&gt;</code>?</strong>
-      </div>
     </div>
   </section>
 

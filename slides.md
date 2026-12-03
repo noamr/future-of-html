@@ -290,9 +290,8 @@ Open "Compose" with `commandfor` + `<dialog closedby="any">`:
 ```
 
 Closes on Escape or backdrop click — no JS.
-**Now: why does everyone put `<form novalidate>` on their forms?**
 
-> **Speaker notes:** Opening and dismissing a modal used to mean installing a library — now it's three lines of HTML. Next is the form inside it: who here has put `novalidate` on a form? We do it because browser error bubbles can't be placed in our layout or styled with CSS.
+> **Speaker notes:** Opening and dismissing a modal used to mean installing a library — now it's three lines of HTML.
 
 ---
 
