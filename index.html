@@ -1578,7 +1578,6 @@
   &lt;article&gt;Alex — Tomorrow's meetup&lt;/article&gt;
   &lt;article&gt;Sam — Lunch plans?&lt;/article&gt;
 &lt;/template&gt;</code></pre>
-          <p>Same HTTP response · No wrapper <code>&lt;div&gt;</code>s · Works anywhere.</p>
         </div>
         <div>
           <div class="app-mock">
@@ -1619,6 +1618,18 @@
           <div class="mock-caption">Streamed chunks patch straight into place</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- EXPLAINER: Why Processing Instructions? -->
+  <section class="slide" data-title="Ch 1: Why Processing Instructions?" data-notes="Yes, &lt;?start&gt; and &lt;?end&gt; look a little weird at first! We used processing instructions instead of elements so you never get extra wrapper &lt;div&gt;s breaking your CSS or &lt;table&gt; markup — and it all happens in the twilight zone, before JavaScript even loads.">
+    <div class="slide-inner">
+      <h2>Why Processing Instructions?</h2>
+      <ul style="font-size:clamp(1.25rem, 2vw, 1.65rem); margin-top:1.25rem;">
+        <li style="margin-bottom:0.85rem;"><strong>One HTTP response</strong>, chunks arrive out of order</li>
+        <li style="margin-bottom:0.85rem;"><strong>Not real DOM elements</strong> → no wrapper <code>&lt;div&gt;</code>s, works in <code>&lt;head&gt;</code> &amp; <code>&lt;table&gt;</code></li>
+        <li><strong>Runs in the HTML parser</strong> — before JS even wakes up</li>
+      </ul>
     </div>
   </section>
 
@@ -1937,6 +1948,18 @@
     </div>
   </section>
 
+  <!-- EXPLAINER: Why Not Just Touch JS? -->
+  <section class="slide" data-title="Ch 2: Why Not Just Touch JS?" data-notes="Custom swipe code in JavaScript almost always fights the browser's scroller and fails accessibility audits. When the drawer and swipe action are wired to real HTML buttons natively, 60fps physics and accessibility come for free.">
+    <div class="slide-inner">
+      <h2>Why Not Just Touch JS?</h2>
+      <ul style="font-size:clamp(1.25rem, 2vw, 1.65rem); margin-top:1.25rem;">
+        <li style="margin-bottom:0.85rem;"><strong>Native scroll physics</strong> on the compositor (no main-thread jank)</li>
+        <li style="margin-bottom:0.85rem;"><strong>Auto-<code>inert</code> when closed</strong> — keyboard focus never gets trapped</li>
+        <li><strong>Same <code>&lt;button&gt;</code></strong> for swipe, keyboard, &amp; screen readers</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- SLIDE 12 -->
   <section class="slide" data-title="Ch 2: Sender Previews (interestfor)" data-notes="Hovercards are everywhere — on sender names, mentions, and links — and almost always implemented with fragile JavaScript timers that break on keyboard or touch. Mason Freed at Google with Open UI is developing interestfor, which wires hover and focus interest directly to a popover=hint with built-in delays and accessibility.">
     <div class="slide-inner">
@@ -2088,6 +2111,18 @@
           <div class="mock-caption">Compose dialog over HTML Mail — styled inline &lt;error&gt;</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- EXPLAINER: Why <error> Beats novalidate -->
+  <section class="slide" data-title="Ch 3: Why &lt;error&gt; Beats novalidate" data-notes="You don't have to rewrite every validation rule in JavaScript just to get rid of browser bubbles. &lt;error&gt; reuses the browser's localized messages via ::validation-message, still lets you add custom text or links inside it, and wires up aria-errormessage automatically.">
+    <div class="slide-inner">
+      <h2>Why <code>&lt;error&gt;</code> Beats <code>novalidate</code></h2>
+      <ul style="font-size:clamp(1.25rem, 2vw, 1.65rem); margin-top:1.25rem;">
+        <li style="margin-bottom:0.85rem;"><strong>Built-in localized messages</strong> (or custom / server errors)</li>
+        <li style="margin-bottom:0.85rem;"><strong>Ordinary DOM element</strong> — place anywhere, style with <code>:user-invalid::error</code></li>
+        <li><strong>Accessible error wiring</strong> handled by the browser</li>
+      </ul>
     </div>
   </section>
 
@@ -2449,7 +2484,7 @@ unread-count = { $count -&gt;
 <div class="hud">
   <div class="hud-group">
     <button class="hud-btn" id="prevBtn" title="Previous slide (←)">←</button>
-    <span class="counter" id="counter">1 / 24</span>
+    <span class="counter" id="counter">1 / 27</span>
     <button class="hud-btn" id="nextBtn" title="Next slide (→ or Space)">→</button>
   </div>
   <div class="hud-group">

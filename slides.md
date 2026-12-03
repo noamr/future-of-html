@@ -89,14 +89,22 @@ Drop placeholders so the page renders right away:
 <template for="unread">3</template>
 
 <template for="messages">
-  <article class="row">Alex — Tomorrow's meetup</article>
-  <article class="row">Sam — Lunch plans?</article>
+  <article>Alex — Tomorrow's meetup</article>
+  <article>Sam — Lunch plans?</article>
 </template>
 ```
 
-Same HTTP response · No wrapper `<div>`s · Works anywhere.
+> **Speaker notes:** Later in the exact same HTTP response, the server streams `<template for="...">` chunks as data finishes loading. No JavaScript needed — the browser's HTML parser patches each piece into place as it arrives.
 
-> **Speaker notes:** Later in the exact same HTTP response, the server streams `<template for="...">` chunks as data finishes loading. No JavaScript needed. Yes, `<?start>` and `<?end>` look a little weird — they aren't real elements, so they never add wrapper `<div>`s or break `<head>` or `<table>`.
+---
+
+## Slide 7: Why Processing Instructions?
+
+- **One HTTP response**, chunks arrive out of order
+- **Not real DOM elements** → no wrapper `<div>`s, works in `<head>` & `<table>`
+- **Runs in the HTML parser** — before JS even wakes up
+
+> **Speaker notes:** Yes, `<?start>` and `<?end>` look a little weird at first! We used processing instructions instead of elements so you never get extra wrapper `<div>`s breaking your CSS or `<table>` markup — and it all happens in the twilight zone, before JavaScript even loads.
 
 ---
 
@@ -235,6 +243,16 @@ Same real `<button>` for touch, keyboard, and screen readers.
 
 ---
 
+## Why Not Just Touch JS?
+
+- **Native scroll physics** on the compositor (no main-thread jank)
+- **Auto-`inert` when closed** — keyboard focus never gets trapped
+- **Same `<button>`** for swipe, keyboard, & screen readers
+
+> **Speaker notes:** Custom swipe code in JavaScript almost always fights the browser's scroller and fails accessibility audits. When the drawer and swipe action are wired to real HTML buttons natively, 60fps physics and accessibility come for free.
+
+---
+
 ## Slide 12: Sender Previews with `interestfor`
 
 *(In Development · Google / Mason Freed & Open UI)*
@@ -305,6 +323,16 @@ error { visibility: hidden; }
 No browser bubble · Works for fields, `<fieldset>`, or `<form>` · No JS.
 
 > **Speaker notes:** Keith Cirkel at Mozilla proposed the `<error for="...">` element. The browser fills in the localized validation message, wires up accessibility, and lets CSS control when and how it shows up.
+
+---
+
+## Why `<error>` Beats `novalidate`
+
+- **Built-in localized messages** (or custom / server errors)
+- **Ordinary DOM element** — place anywhere, style with `:user-invalid::error`
+- **Accessible error wiring** handled by the browser
+
+> **Speaker notes:** You don't have to rewrite every validation rule in JavaScript just to get rid of browser bubbles. `<error>` reuses the browser's localized messages via `::validation-message`, still lets you add custom text or links inside it, and wires up `aria-errormessage` automatically.
 
 ---
 
