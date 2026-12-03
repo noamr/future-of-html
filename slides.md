@@ -44,7 +44,7 @@ What HTML could look like if some pending proposals land.
 
 A familiar inbox app:
 
-- Loads fast
+- Instant
 - Sidebar
 - Updates without reload
 - Swipe-to-archive
