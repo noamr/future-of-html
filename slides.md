@@ -382,15 +382,9 @@ unread-count =
 
 ## Slide 17: It All Composes
 
-- Static shell stays cacheable across languages
-- Streamed fragments & includes translate as they arrive
-- `<error>` help text translates in place:
-
-```html
-<error for="to">
-  <a href="/help" msg="email-help-link">Need help with addresses?</a>
-</error>
-```
+- **Static shell** stays cacheable across languages
+- **Streamed fragments** & **includes** translate as they arrive
+- **Buttons, labels, & errors** localize in place — no JS
 
 > **Speaker notes:** This is my favorite part — proposals from Mozilla (`<error>`, DOM Localization, Command Invokers) composing cleanly with partial updates, overscroll areas, and `interestfor` from Google, Igalia, and Open UI.
 
