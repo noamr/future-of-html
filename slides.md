@@ -246,9 +246,9 @@ Same real `<button>` for touch, keyboard, and screen readers.
 
 ## Why Not Just Touch JS?
 
-- **Native scroll physics** on the compositor (no main-thread jank)
-- **Auto-`inert` when closed** — keyboard focus never gets trapped
-- **Same `<button>`** for swipe, keyboard, & screen readers
+- Native scroll physics
+- No main thread jank
+- A11y out of the box
 
 > **Speaker notes:** Custom swipe code in JavaScript almost always fights the browser's scroller and fails accessibility audits. When the drawer and swipe action are wired to real HTML buttons natively, 60fps physics and accessibility come for free.
 
