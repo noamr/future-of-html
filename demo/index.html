@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Mail — Future of HTML Demo</title>
+  <link rel="messages" href="locales/en/mail.msg" data-locale="en">
+  <link rel="messages" href="locales/es/mail.msg" data-locale="es">
+  <link rel="messages" href="locales/he/mail.msg" data-locale="he">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --row: #172036;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --rose: #fb7185;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+    .shell {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.9rem 1.1rem;
+      background: #172036;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h1 { font-size: 1.05rem; font-weight: 750; }
+    .badge {
+      background: var(--accent);
+      color: #0b1020;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+    }
+    button, .btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 0.42rem 0.75rem;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+    button.primary {
+      background: var(--accent);
+      color: #0b1020;
+      border-color: var(--accent);
+    }
+    select.locale-picker {
+      background: #0b1020;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.5rem;
+      font: inherit;
+      font-size: 0.82rem;
+    }
+
+    /* App + Drawer (Overscroll Area) */
+    #app {
+      position: relative;
+      min-height: 440px;
+      overflow: hidden;
+    }
+    #drawer {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 220px;
+      background: #18233d;
+      border-inline-end: 2px solid var(--accent);
+      padding: 1rem;
+      z-index: 10;
+      transform: translateX(-105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.55);
+    }
+    [dir="rtl"] #drawer { transform: translateX(105%); }
+    #drawer.open { transform: translateX(0); }
+    .drawer-nav { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.75rem; }
+    .drawer-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .drawer-item.active { background: rgba(56, 189, 248, 0.18); color: #fff; font-weight: 700; }
+
+    /* Search & Filter bar */
+    .toolbar {
+      padding: 0.85rem 1rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .toolbar input[type="search"] {
+      width: 100%;
+      background: #0b1020;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    .toolbar input[type="search"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .filter-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+
+    /* Message rows + horizontal swipe-to-archive (scroll-snap + activate-on-snap) */
+    #messages {
+      padding: 0.5rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    article.row {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--row);
+    }
+    article.row::-webkit-scrollbar { display: none; }
+    .row-main {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+    .sender-link {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .sender-link:hover { color: var(--accent); text-decoration: underline; }
+    .unread-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-inline-end: 0.4rem;
+    }
+    .thread-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+    .row-archive {
+      flex: 0 0 104px;
+      scroll-snap-align: end;
+      display: flex;
+    }
+    .row-archive button {
+      width: 100%;
+      border: none;
+      border-radius: 0;
+      background: linear-gradient(135deg, #f59e0b, #fb7185);
+      color: #0b1020;
+      font-weight: 800;
+    }
+
+    /* Interest Invoker hovercard */
+    [popover="hint"] {
+      background: #1e293b;
+      color: var(--text);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      font-size: 0.88rem;
+      inset: auto;
+      position: fixed;
+    }
+    .hint-sub { color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
+
+    /* Compose dialog + <error> element */
+    dialog {
+      margin: auto;
+      background: #141e36;
+      color: var(--text);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 1.25rem;
+      width: min(92vw, 420px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    dialog::backdrop {
+      background: rgba(7, 10, 20, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    dialog h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: #cbd5e1; }
+    .field input {
+      background: #0b1020;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font: inherit;
+    }
+    .field input.is-invalid { border-color: var(--rose); }
+    error {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--rose);
+      background: rgba(251, 113, 133, 0.12);
+      border-inline-start: 3px solid var(--rose);
+      padding: 0.28rem 0.55rem;
+      border-radius: 0 6px 6px 0;
+      visibility: hidden;
+      min-height: 1.4em;
+    }
+    error.visible { visibility: visible; }
+    error a { color: #fda4af; margin-inline-start: 0.4rem; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+
+    .status-bar {
+      padding: 0.55rem 1rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: #0d1426;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="header-left">
+        <button commandfor="drawer" command="toggle-overscroll" msg="folders">☰ Folders</button>
+        <h1 msg="inbox-title">Inbox</h1>
+        <span class="badge" id="unread-badge">2</span>
+      </div>
+      <div class="header-right">
+        <select class="locale-picker" id="localePicker" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="he">HE</option>
+        </select>
+        <button class="primary" commandfor="compose" command="show-modal" msg="compose">+ Compose</button>
+      </div>
+    </header>
+
+    <div id="app" overscrollcontainer>
+      <aside id="drawer" overscrollarea inert>
+        <template src="fragments/sidebar.html">Loading folders…</template>
+      </aside>
+
+      <main>
+        <form class="toolbar" action="/inbox" partial>
+          <input type="search" name="q" placeholder="Search mail…" autosubmit>
+          <div class="filter-row">
+            <label>
+              <input type="checkbox" name="unread" autosubmit>
+              <span msg="unread-only">Unread only</span>
+            </label>
+            <span id="unread-label" msg="unread-count" msg-count="2">2 unread messages</span>
+          </div>
+        </form>
+
+        <section id="messages">
+          <template src="fragments/inbox.html">Loading messages…</template>
+        </section>
+      </main>
+    </div>
+
+    <div class="status-bar">
+      <span>Swipe a row left to archive · Hover "Alex" for preview</span>
+      <a href="../index.html#slide-22" style="color:var(--accent); text-decoration:none;">← Slides</a>
+    </div>
+  </div>
+
+  <!-- Compose modal -->
+  <dialog id="compose" closedby="any">
+    <h2 msg="new-message">New Message</h2>
+    <form action="/send" method="post" partial>
+      <div class="field">
+        <label for="to" msg="to-label">To</label>
+        <error for="to"><a href="#help" msg="email-help">Help</a></error>
+        <input id="to" name="to" type="email" required placeholder="alex@example.com">
+      </div>
+      <div class="field">
+        <label for="subject" msg="subject-label">Subject</label>
+        <error for="subject"></error>
+        <input id="subject" name="subject" required minlength="3" placeholder="Tomorrow's meetup">
+      </div>
+      <div class="dialog-actions">
+        <button type="button" commandfor="compose" command="close" msg="cancel">Cancel</button>
+        <button type="submit" class="primary" msg="send">Send</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="polyfill.js" defer></script>
+</body>
+</html>
