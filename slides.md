@@ -9,6 +9,7 @@
 
 What HTML could look like if some pending proposals land.
 *Noam Rosenthal · Chrome / Web Platform*
+*Brainstorm, not a Google roadmap. No idea how much of this will actually ship.*
 
 > **Speaker notes:** Hi everyone! I've been building for the web since 1998, and HTML is finally catching up to how we actually build apps. Today isn't a tutorial on finished specs — it's a look at what HTML could feel like if a bunch of real, active proposals make it into browsers. The theme I want to leave you with: the future of HTML is declarative, fluid, and composable.
 
