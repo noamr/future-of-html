@@ -3,11 +3,11 @@
 
 ---
 
-## Slide 1: The Future of HTML
+## Slide 1: A future of HTML
 
 **Declarative · Fluid · Composable**
 
-What HTML could look like if today's proposals land.
+What HTML could look like if some pending proposals land.
 *Noam Rosenthal · Chrome / Web Platform*
 
 > **Speaker notes:** Hi everyone! I've been building for the web since 1998, and HTML is finally catching up to how we actually build apps. Today isn't a tutorial on finished specs — it's a look at what HTML could feel like if a bunch of real, active proposals make it into browsers. The theme I want to leave you with: the future of HTML is declarative, fluid, and composable.
@@ -25,18 +25,16 @@ What HTML could look like if today's proposals land.
 7. **Realize it was a mistake**
 8. **Try better next time**
 
-**Early Ideas** → **Incubation** → **In Development** → **Shipped**
-
 > **Speaker notes:** Quick context if you haven't followed web standards before: this is honestly how new HTML happens — across Google, Mozilla, Apple, Igalia, Open UI, WICG, WHATWG, and CSSWG. It's messy, slow, and sometimes we get it wrong and try again. What I love about today's list is it comes from across the whole ecosystem, and the pieces actually fit together.
 
 ---
 
 ## Slide 3: Wait — Isn't AI Replacing…
 
-1. **UI?** — Less patience for slow, buggy pages when we *do* visit one
-2. **Developers?** — Less reason for fragile glue code on top
+1. **UI?** — Less patience for slugs & bugs
+2. **Us?** — Less need for DX glue
 
-**Either way: a stronger platform, fewer moving parts.**
+**A stronger platform, fewer unknowns.**
 
 > **Speaker notes:** Let's address the obvious question: why care about HTML when AI writes websites and answers our questions? Because when someone *does* click through to a real page, their bar is higher and their patience is lower. And whether a human or an AI is writing the code, a stronger platform underneath means fewer bugs and accessibility that works out of the box.
 
@@ -44,11 +42,14 @@ What HTML could look like if today's proposals land.
 
 ## Slide 4: Let's Imagine "HTML Mail"
 
-One familiar inbox app:
+A familiar inbox app:
 
-- Loads fast, shares a sidebar, updates in place
-- Slide-out menu, swipe-to-archive, hover previews
-- Compose dialog with inline errors
+- Loads fast
+- Sidebar
+- Updates without reload
+- Swipe-to-archive
+- Hover previews
+- Compose with inline errors
 - Multiple languages
 
 **How far can we get with just HTML?**
@@ -112,9 +113,9 @@ Same HTTP response · No wrapper `<div>`s · Works anywhere.
 <template for="messages" src="/fragments/inbox.html"></template>
 ```
 
-- No copy-pasting, no build step
-- Cache `sidebar.html` separately from `inbox.html`
-- Parallel + built-in sanitization
+- No copy-pasta, no build
+- Cache separately
+- Built-in sanitization
 
 > **Speaker notes:** Every beginner hits this on day one: "Wait, I have to copy-paste my navbar into every HTML file?" Declarative Fragment Includes builds right on top of partial updates to fix that natively — and lets you cache static parts separately from personalized ones.
 
@@ -336,7 +337,61 @@ unread-count = { $count ->
 
 ---
 
-## Slide 18: HTML Mail — Working Before JS Even Loads
+## Slide 18: HTML Mail — All Together
+
+```html
+<!-- index.html (static, cacheable shell) -->
+<head>
+  <link rel="localization" href="/locales/{locale}/mail.ftl">
+</head>
+<body>
+  <button commandfor="drawer" command="toggle-overscroll" msg="folders">Folders</button>
+  <button commandfor="compose" command="show-modal" msg="compose">Compose</button>
+
+  <div id="app" overscrollcontainer>
+    <aside id="drawer" overscrollarea>
+      <?start name="sidebar">…<?end>
+    </aside>
+    <main>
+      <form action="/inbox" partial>
+        <input type="search" name="q">
+      </form>
+      <?start name="messages">Loading…<?end>
+    </main>
+  </div>
+
+  <template for="sidebar" src="/fragments/sidebar.html"></template>
+  <template for="messages" src="/fragments/inbox.html"></template>
+</body>
+```
+
+```html
+<!-- /fragments/inbox.html (streamed patch) -->
+<article overscrollcontainer>
+  <a href="/users/alex" interestfor="alex-card">Alex</a>
+  <div id="alex-card" popover="hint">Alex Rivera · alex@example.com</div>
+  <a href="/threads/42" partial>Tomorrow's meetup</a>
+
+  <form action="/archive/42" method="post" partial overscrollarea>
+    <button activate-on-snap msg="archive">Archive</button>
+  </form>
+</article>
+
+<!-- Compose modal -->
+<dialog id="compose" closedby="any">
+  <form action="/send" method="post" partial>
+    <error for="to"><a href="/help" msg="email-help">Help</a></error>
+    <input id="to" type="email" required>
+    <button msg="send">Send</button>
+  </form>
+</dialog>
+```
+
+> **Speaker notes:** Here is the entire app in one glance — static cached shell on the left, streamed fragment and compose dialog on the right. Partial updates, includes, partial navigation, overscroll drawer, swipe-to-archive, hovercards, modal dialog, inline errors, and localization — all composing together in plain HTML.
+
+---
+
+## Slide 19: HTML Mail — Working Before JS Even Loads
 
 1. **Partial Updates + Includes + `partial`** → Fast shell, streaming, in-place updates
 2. **Commands + `interestfor` + Overscroll + Snap** → Native gestures & previews
@@ -347,7 +402,7 @@ unread-count = { $count ->
 
 ---
 
-## Slide 19: What About JavaScript?
+## Slide 20: What About JavaScript?
 
 **JS stops fighting the browser — and gets *promoted*.**
 
@@ -360,7 +415,7 @@ unread-count = { $count ->
 
 ---
 
-## Slide 20: What About Frameworks?
+## Slide 21: What About Frameworks?
 
 **Frameworks aren't the enemy — they're the R&D lab.**
 
@@ -372,7 +427,7 @@ unread-count = { $count ->
 
 ---
 
-## Slide 21: Where Things Stand Today
+## Slide 22: Where Things Stand Today
 
 | Proposal | Status | Driven by / Venue |
 |---|---|---|
@@ -390,7 +445,7 @@ unread-count = { $count ->
 
 ---
 
-## Slide 22: Questions?
+## Slide 23: Questions?
 
 1. Which of these would delete the most code for you?
 2. Which one is going to be Step 7 (a mistake we regret)?

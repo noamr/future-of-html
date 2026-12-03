@@ -1095,11 +1095,11 @@
 <main class="deck" id="deck">
 
   <!-- SLIDE 1 -->
-  <section class="slide title-slide active" data-title="The Future of HTML" data-notes="Hi everyone! I've been building for the web since 1998, and HTML is finally catching up to how we actually build apps. Today isn't a tutorial on finished specs — it's a look at what HTML could feel like if a bunch of real, active proposals make it into browsers. The theme I want to leave you with: the future of HTML is declarative, fluid, and composable.">
+  <section class="slide title-slide active" data-title="A future of HTML" data-notes="Hi everyone! I've been building for the web since 1998, and HTML is finally catching up to how we actually build apps. Today isn't a tutorial on finished specs — it's a look at what HTML could feel like if a bunch of real, active proposals make it into browsers. The theme I want to leave you with: the future of HTML is declarative, fluid, and composable.">
     <div class="slide-inner">
-      <h1>The Future of HTML</h1>
+      <h1>A future of HTML</h1>
       <p style="font-size:clamp(1.35rem, 2.3vw, 1.95rem); font-weight:750; color:var(--accent); letter-spacing:0.01em; margin-bottom:1rem;">Declarative · Fluid · Composable</p>
-      <p class="subtitle">What HTML could look like if today's proposals land.</p>
+      <p class="subtitle">What HTML could look like if some pending proposals land.</p>
       <p style="font-size:clamp(0.95rem, 1.3vw, 1.15rem); color:var(--text-muted); margin-top:2rem;">Noam Rosenthal · Chrome / Web Platform</p>
     </div>
   </section>
@@ -1118,12 +1118,6 @@
         <li><strong>Realize it was a mistake</strong></li>
         <li><strong>Try better next time</strong></li>
       </ol>
-      <div class="callout" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
-        <span class="badge early">Early Ideas</span> →
-        <span class="badge incubation">Incubation</span> →
-        <span class="badge closer">In Development</span> →
-        <span class="badge shipped">Shipped</span>
-      </div>
     </div>
   </section>
 
@@ -1134,15 +1128,15 @@
       <div class="grid-2">
         <div class="card">
           <h4>1. UI?</h4>
-          <p>Less patience for slow, buggy pages when we <em>do</em> visit one.</p>
+          <p>Less patience for slugs &amp; bugs.</p>
         </div>
         <div class="card">
-          <h4>2. Developers?</h4>
-          <p>Less reason for fragile glue code on top.</p>
+          <h4>2. Us?</h4>
+          <p>Less need for DX glue.</p>
         </div>
       </div>
       <div class="callout">
-        <strong>Either way: a stronger platform, fewer moving parts.</strong>
+        <strong>A stronger platform, fewer unknowns.</strong>
       </div>
     </div>
   </section>
@@ -1154,9 +1148,12 @@
       <div class="split-visual">
         <div>
           <ul>
-            <li>Loads fast, shares a sidebar, updates in place</li>
-            <li>Slide-out menu, swipe-to-archive, hover previews</li>
-            <li>Compose dialog with inline errors</li>
+            <li>Loads fast</li>
+            <li>Sidebar</li>
+            <li>Updates without reload</li>
+            <li>Swipe-to-archive</li>
+            <li>Hover previews</li>
+            <li>Compose with inline errors</li>
             <li>Multiple languages</li>
           </ul>
           <div class="callout">
@@ -1324,9 +1321,9 @@
 &lt;template for="messages"
           src="/fragments/inbox.html"&gt;&lt;/template&gt;</code></pre>
           <ul>
-            <li>No copy-pasting, no build step</li>
-            <li>Cache <code>sidebar.html</code> separately from <code>inbox.html</code></li>
-            <li>Parallel + built-in sanitization</li>
+            <li>No copy-pasta, no build</li>
+            <li>Cache separately</li>
+            <li>Built-in sanitization</li>
           </ul>
         </div>
         <div>
@@ -1842,6 +1839,77 @@ unread-count = { $count -&gt;
   </section>
 
   <!-- SLIDE 18 -->
+  <section class="slide" data-title="HTML Mail — All Together" data-notes="Here is the entire app in one glance — static cached shell on the left, streamed fragment and compose dialog on the right. Partial updates, includes, partial navigation, overscroll drawer, swipe-to-archive, hovercards, modal dialog, inline errors, and localization — all composing together in plain HTML.">
+    <div class="slide-inner">
+      <h2>HTML Mail — All Together</h2>
+      <div class="grid-2" style="gap:1rem; margin-top:0.5rem;">
+        <div>
+<pre style="margin:0; padding:0.85rem 1rem;"><code class="lang-html" style="font-size:clamp(0.72rem, 1.02vw, 0.88rem); line-height:1.42;">&lt;!-- index.html (static shell) --&gt;
+&lt;head&gt;
+  &lt;link rel="localization"
+        href="/locales/{locale}/mail.ftl"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button commandfor="drawer"
+          command="toggle-overscroll"
+          msg="folders"&gt;Folders&lt;/button&gt;
+  &lt;button commandfor="compose"
+          command="show-modal"
+          msg="compose"&gt;Compose&lt;/button&gt;
+
+  &lt;div id="app" overscrollcontainer&gt;
+    &lt;aside id="drawer" overscrollarea&gt;
+      &lt;?start name="sidebar"&gt;…&lt;?end&gt;
+    &lt;/aside&gt;
+    &lt;main&gt;
+      &lt;form action="/inbox" partial&gt;
+        &lt;input type="search" name="q"&gt;
+      &lt;/form&gt;
+      &lt;?start name="messages"&gt;Loading…&lt;?end&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+
+  &lt;template for="sidebar"
+    src="/fragments/sidebar.html"&gt;&lt;/template&gt;
+  &lt;template for="messages"
+    src="/fragments/inbox.html"&gt;&lt;/template&gt;
+&lt;/body&gt;</code></pre>
+        </div>
+        <div>
+<pre style="margin:0; padding:0.85rem 1rem;"><code class="lang-html" style="font-size:clamp(0.72rem, 1.02vw, 0.88rem); line-height:1.42;">&lt;!-- /fragments/inbox.html --&gt;
+&lt;article overscrollcontainer&gt;
+  &lt;a href="/users/alex"
+     interestfor="alex-card"&gt;Alex&lt;/a&gt;
+  &lt;div id="alex-card" popover="hint"&gt;
+    Alex Rivera · alex@example.com
+  &lt;/div&gt;
+  &lt;a href="/threads/42" partial&gt;
+    Tomorrow's meetup
+  &lt;/a&gt;
+
+  &lt;form action="/archive/42" method="post"
+        partial overscrollarea&gt;
+    &lt;button activate-on-snap
+            msg="archive"&gt;Archive&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/article&gt;
+
+&lt;!-- Compose modal --&gt;
+&lt;dialog id="compose" closedby="any"&gt;
+  &lt;form action="/send" method="post" partial&gt;
+    &lt;error for="to"&gt;
+      &lt;a href="/help" msg="email-help"&gt;Help&lt;/a&gt;
+    &lt;/error&gt;
+    &lt;input id="to" type="email" required&gt;
+    &lt;button msg="send"&gt;Send&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 19 -->
   <section class="slide" data-title="HTML Mail — Working Before JS Even Loads" data-notes="Every one of these four areas used to mean a separate library and a pile of glue code. Now the whole baseline works before JavaScript even loads.">
     <div class="slide-inner">
       <h2>HTML Mail — Working Before JS Even Loads</h2>
@@ -1990,7 +2058,7 @@ unread-count = { $count -&gt;
 <div class="hud">
   <div class="hud-group">
     <button class="hud-btn" id="prevBtn" title="Previous slide (←)">←</button>
-    <span class="counter" id="counter">1 / 22</span>
+    <span class="counter" id="counter">1 / 23</span>
     <button class="hud-btn" id="nextBtn" title="Next slide (→ or Space)">→</button>
   </div>
   <div class="hud-group">
