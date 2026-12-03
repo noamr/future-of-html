@@ -336,14 +336,9 @@ No browser bubble · Works for fields, `<fieldset>`, or `<form>` · No JS.
 
 ---
 
-## Slide 15: "btw, I need it in Hebrew too"
+## "But I need it in Spanish too"
 
-Freelance website, 20 years ago. Nearly done.
-
-Now we have a static shell, streamed fragments, and `<error>`s.
-Duplicate everything — or ship a JS translation library?
-
-> **Speaker notes:** True story: 20 years ago I was building a freelance website, almost completely done, and the client casually said, "btw, I need it to also be in Hebrew." Every real app eventually hits this wall — and localization isn't just word swaps, it's plurals, variables, and attributes.
+> **Speaker notes:** True story: 20 years ago I was building a freelance website, almost completely done, and the client casually said, "btw, I need it in another language too." Every real app eventually hits this wall — and localization isn't just word swaps, it's plurals, variables, and attributes.
 
 ---
 
