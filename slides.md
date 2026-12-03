@@ -453,15 +453,9 @@ unread-count =
 
 ---
 
-## What about JS?
+## What about JS & frameworks?
 
-> **Speaker notes:** Less boilerplate, more business logic. Less time on drawers, swipe physics, hover timers, form errors, and string swaps; more time on editors, offline sync, encryption, and actual product logic. The future of HTML is declarative, fluid, and composable.
-
----
-
-## What about frameworks?
-
-> **Speaker notes:** Frameworks aren't the enemy — they're the R&D lab. They proved what modern apps need. As HTML catches up, frameworks get smaller, faster, and less brittle — and for simpler apps, you might not need one at all.
+> **Speaker notes:** Less boilerplate, more business logic. Frameworks aren't the enemy — they're the R&D lab that proved what modern apps need. As HTML catches up, frameworks get smaller, faster, and less brittle — and for simpler apps, you might not need one at all. The future of HTML is declarative, fluid, and composable.
 
 ---
 
