@@ -336,7 +336,7 @@ No browser bubble · Works for fields, `<fieldset>`, or `<form>` · No JS.
 
 ---
 
-## "But I need it in Spanish too"
+## "But I need it in Swedish too"
 
 > **Speaker notes:** True story: 20 years ago I was building a freelance website, almost completely done, and the client casually said, "btw, I need it in another language too." Every real app eventually hits this wall — and localization isn't just word swaps, it's plurals, variables, and attributes.
 
@@ -361,13 +361,13 @@ No browser bubble · Works for fields, `<fieldset>`, or `<form>` · No JS.
 ```
 
 ```ini
-# /locales/es/mail.msg (Unicode MessageFormat 2)
-folders-btn = ☰ Carpetas
+# /locales/sv/mail.msg (Unicode MessageFormat 2)
+folders-btn = ☰ Mappar
 unread-count =
   .input {$count :number}
   .match $count
-  one {{1 mensaje sin leer}}
-  *   {{{$count} mensajes sin leer}}
+  one {{1 oläst meddelande}}
+  *   {{{$count} olästa meddelanden}}
 ```
 
 > **Speaker notes:** Shoutout to Eemeli Aro and Mozilla for DOM Localization in WHATWG — inspired by Firefox's Fluent, but standardized on Unicode MessageFormat 2 and W3C i18n message resources (`.msg` strawman). Plurals, variables, and even `aria-label`/`title` attributes are handled directly in the DOM.
