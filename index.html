@@ -586,6 +586,199 @@
     50%, 92%  { opacity: 1; }
     100%      { opacity: 0; }
   }
+
+  /* Slide 4: Full "everything" choreographed showcase (14s loop) */
+  .s4-list li {
+    transition: color 0.25s, transform 0.25s;
+  }
+  .slide.active .s4-b1 { animation: s4b1 14s ease infinite; }
+  .slide.active .s4-b2 { animation: s4b2 14s ease infinite; }
+  .slide.active .s4-b3 { animation: s4b3 14s ease infinite; }
+  .slide.active .s4-b4 { animation: s4b4 14s ease infinite; }
+  .slide.active .s4-b5 { animation: s4b5 14s ease infinite; }
+  .slide.active .s4-b6 { animation: s4b6 14s ease infinite; }
+  .slide.active .s4-b7 { animation: s4b7 14s ease infinite; }
+
+  @keyframes s4b1 { 0%, 13% { color: var(--accent); font-weight: 700; transform: translateX(4px); } 15%, 100% { color: #cbd5e1; font-weight: 400; transform: none; } }
+  @keyframes s4b2 { 0%, 13% { color: #cbd5e1; font-weight: 400; transform: none; } 15%, 27% { color: var(--accent); font-weight: 700; transform: translateX(4px); } 29%, 100% { color: #cbd5e1; font-weight: 400; transform: none; } }
+  @keyframes s4b3 { 0%, 27% { color: #cbd5e1; font-weight: 400; transform: none; } 29%, 41% { color: var(--accent); font-weight: 700; transform: translateX(4px); } 43%, 100% { color: #cbd5e1; font-weight: 400; transform: none; } }
+  @keyframes s4b4 { 0%, 41% { color: #cbd5e1; font-weight: 400; transform: none; } 43%, 55% { color: var(--accent); font-weight: 700; transform: translateX(4px); } 57%, 100% { color: #cbd5e1; font-weight: 400; transform: none; } }
+  @keyframes s4b5 { 0%, 55% { color: #cbd5e1; font-weight: 400; transform: none; } 57%, 69% { color: var(--accent); font-weight: 700; transform: translateX(4px); } 71%, 100% { color: #cbd5e1; font-weight: 400; transform: none; } }
+  @keyframes s4b6 { 0%, 69% { color: #cbd5e1; font-weight: 400; transform: none; } 71%, 84% { color: var(--accent); font-weight: 700; transform: translateX(4px); } 86%, 100% { color: #cbd5e1; font-weight: 400; transform: none; } }
+  @keyframes s4b7 { 0%, 84% { color: #cbd5e1; font-weight: 400; transform: none; } 86%, 99% { color: var(--accent); font-weight: 700; transform: translateX(4px); } 100% { color: #cbd5e1; font-weight: 400; transform: none; } }
+
+  .s4-stage {
+    position: relative;
+    overflow: hidden;
+  }
+  .s4-loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: #0f172a;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .slide.active .s4-loading-overlay {
+    animation: s4Load 14s ease infinite;
+  }
+  @keyframes s4Load {
+    0%, 7%    { opacity: 1; }
+    11%, 99%  { opacity: 0; }
+    100%      { opacity: 1; }
+  }
+  .s4-drawer {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 54%;
+    background: #18233d;
+    border-right: 2px solid var(--accent);
+    box-shadow: 12px 0 28px rgba(0,0,0,0.5);
+    padding: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    z-index: 5;
+    transform: translateX(-104%);
+  }
+  .slide.active .s4-drawer {
+    animation: s4Drawer 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes s4Drawer {
+    0%, 14%   { transform: translateX(-104%); }
+    18%, 25%  { transform: translateX(0%); }
+    29%, 100% { transform: translateX(-104%); }
+  }
+  .s4-search {
+    margin: 0.6rem 0.75rem 0.4rem;
+    padding: 0.38rem 0.65rem;
+    background: #0b1020;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .slide.active .s4-search {
+    animation: s4Search 14s ease infinite;
+  }
+  @keyframes s4Search {
+    0%, 27%   { border-color: var(--border); box-shadow: none; color: var(--text-muted); }
+    30%, 40%  { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.22); color: #f8fafc; }
+    43%, 100% { border-color: var(--border); box-shadow: none; color: var(--text-muted); }
+  }
+  .s4-query {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    font-family: var(--font-mono);
+    width: 0ch;
+  }
+  .slide.active .s4-query {
+    animation: s4Query 14s steps(6, end) infinite;
+  }
+  @keyframes s4Query {
+    0%, 29%   { width: 0ch; }
+    34%, 40%  { width: 6ch; }
+    43%, 100% { width: 0ch; }
+  }
+  .slide.active .s4-filter-dim {
+    animation: s4FilterDim 14s ease infinite;
+  }
+  @keyframes s4FilterDim {
+    0%, 31%   { opacity: 1; }
+    34%, 40%  { opacity: 0.14; }
+    43%, 100% { opacity: 1; }
+  }
+  .s4-swipe-row {
+    position: relative;
+    z-index: 2;
+    background: #172036;
+    padding: 0.55rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+  .slide.active .s4-swipe-row {
+    animation: s4Swipe 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes s4Swipe {
+    0%, 42%   { transform: translateX(0); }
+    47%, 53%  { transform: translateX(-86px); }
+    57%, 100% { transform: translateX(0); }
+  }
+  .s4-hovercard {
+    position: absolute;
+    top: 76px;
+    left: 28px;
+    right: 28px;
+    background: #1e293b;
+    border: 1.5px solid var(--accent);
+    border-radius: 11px;
+    padding: 0.55rem 0.75rem;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    z-index: 6;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+    pointer-events: none;
+  }
+  .slide.active .s4-hovercard {
+    animation: s4Hover 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes s4Hover {
+    0%, 56%   { opacity: 0; transform: translateY(-6px) scale(0.95); }
+    60%, 68%  { opacity: 1; transform: translateY(0) scale(1); }
+    71%, 100% { opacity: 0; transform: translateY(-6px) scale(0.95); }
+  }
+  .s4-compose {
+    position: absolute;
+    inset: 0.55rem;
+    background: #141e36;
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.7);
+    z-index: 7;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+  }
+  .slide.active .s4-compose {
+    animation: s4Compose 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes s4Compose {
+    0%, 70%   { opacity: 0; transform: scale(0.94); }
+    74%, 83%  { opacity: 1; transform: scale(1); }
+    86%, 100% { opacity: 0; transform: scale(0.94); }
+  }
+  .s4-es {
+    position: absolute;
+    inset: 0;
+    background: #0f172a;
+    z-index: 8;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .slide.active .s4-es {
+    animation: s4Es 14s ease infinite;
+  }
+  @keyframes s4Es {
+    0%, 85%   { opacity: 0; }
+    88%, 97%  { opacity: 1; }
+    100%      { opacity: 0; }
+  }
   /* Drawer overlay mockup (animated) */
   .mock-body-drawer {
     position: relative;
@@ -1147,14 +1340,14 @@
       <h2>Let's Imagine "HTML Mail"</h2>
       <div class="split-visual">
         <div>
-          <ul>
-            <li>Loads fast</li>
-            <li>Sidebar</li>
-            <li>Updates without reload</li>
-            <li>Swipe-to-archive</li>
-            <li>Hover previews</li>
-            <li>Compose with inline errors</li>
-            <li>Multiple languages</li>
+          <ul class="s4-list">
+            <li class="s4-b1">Loads fast</li>
+            <li class="s4-b2">Sidebar</li>
+            <li class="s4-b3">Updates without reload</li>
+            <li class="s4-b4">Swipe-to-archive</li>
+            <li class="s4-b5">Hover previews</li>
+            <li class="s4-b6">Compose with inline errors</li>
+            <li class="s4-b7">Multiple languages</li>
           </ul>
           <div class="callout">
             <strong>How far can we get with just HTML?</strong>
@@ -1166,27 +1359,98 @@
               <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
               <span class="mock-url">htmlmail.app/inbox</span>
             </div>
-            <div class="mock-header">
-              <div class="mock-header-left">
-                <span class="mock-btn">☰</span>
-                <span>Inbox</span>
-                <span class="mock-pill">3</span>
+            <div class="s4-stage">
+              <!-- Base Inbox UI -->
+              <div class="mock-header">
+                <div class="mock-header-left">
+                  <span class="mock-btn">☰</span>
+                  <span>Inbox</span>
+                  <span class="mock-pill">3</span>
+                </div>
+                <span class="mock-btn">+ Compose</span>
               </div>
-              <span class="mock-btn">+ Compose</span>
-            </div>
-            <div class="mock-search">🔍 Search mail…</div>
-            <div class="mock-list">
-              <div class="mock-row">
-                <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
-                <div class="mock-row-sub">Tomorrow's meetup slides</div>
+              <div class="s4-search">
+                <span>🔍 <span class="s4-query">meetup</span><span class="mock-caret"></span></span>
               </div>
-              <div class="mock-row">
-                <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
-                <div class="mock-row-sub">Lunch plans?</div>
+              <div class="mock-list">
+                <div class="mock-swipe-wrap" style="border-color:rgba(148,163,184,0.16);">
+                  <div class="mock-swipe-bg" style="animation:none;">Archive</div>
+                  <div class="s4-swipe-row">
+                    <div class="mock-row-top"><strong>Alex</strong><span>2m</span></div>
+                    <div class="mock-row-sub">Tomorrow's meetup slides</div>
+                  </div>
+                </div>
+                <div class="mock-row s4-filter-dim">
+                  <div class="mock-row-top"><strong>Sam</strong><span>14m</span></div>
+                  <div class="mock-row-sub">Lunch plans?</div>
+                </div>
+                <div class="mock-row s4-filter-dim">
+                  <div class="mock-row-top"><strong>Maya</strong><span>1h</span></div>
+                  <div class="mock-row-sub">Design review notes</div>
+                </div>
               </div>
-              <div class="mock-row">
-                <div class="mock-row-top"><strong>Maya</strong><span>1h</span></div>
-                <div class="mock-row-sub">Design review notes</div>
+
+              <!-- 1. Loading overlay -->
+              <div class="s4-loading-overlay">
+                <div class="mock-loading-card">
+                  Loading messages…
+                  <div class="mock-skel"></div>
+                  <div class="mock-skel" style="width:55%;"></div>
+                </div>
+              </div>
+
+              <!-- 2. Slide-out sidebar -->
+              <div class="s4-drawer">
+                <div class="mock-drawer-item active"><span>Inbox</span><span>3</span></div>
+                <div class="mock-drawer-item"><span>Starred</span><span>2</span></div>
+                <div class="mock-drawer-item"><span>Sent</span></div>
+                <div class="mock-drawer-item"><span>Archive</span></div>
+              </div>
+
+              <!-- 5. Hover preview card -->
+              <div class="s4-hovercard">
+                <div class="mock-avatar">AR</div>
+                <div>
+                  <div style="font-weight:700; color:#fff; font-size:0.8rem;">Alex Rivera</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">alex@example.com</div>
+                </div>
+              </div>
+
+              <!-- 6. Compose modal with inline error -->
+              <div class="s4-compose">
+                <div class="mock-modal-head">
+                  <span>New Message</span>
+                  <span style="color:var(--text-muted); font-size:0.72rem;">✕</span>
+                </div>
+                <div class="mock-form" style="padding:0.5rem 0.65rem; gap:0.4rem;">
+                  <div class="mock-field">
+                    <span class="mock-label">To</span>
+                    <div class="mock-error-msg">Please enter an email address.</div>
+                    <div class="mock-input invalid">alex-at-meetup</div>
+                  </div>
+                  <div class="mock-field">
+                    <span class="mock-label">Subject</span>
+                    <div class="mock-input valid">Tomorrow's meetup</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7. Localized ES state -->
+              <div class="s4-es">
+                <div class="mock-header">
+                  <div class="mock-header-left">
+                    <span class="mock-btn" style="border-color:var(--accent-2); color:#ddd6fe;">☰ Carpetas</span>
+                    <span>Bandeja</span>
+                  </div>
+                  <span class="mock-btn" style="border-color:var(--accent-2); color:#ddd6fe;">+ Redactar</span>
+                </div>
+                <div style="padding:0.5rem 0.85rem 0.25rem; font-size:0.78rem; color:var(--green); font-weight:700;">
+                  3 mensajes sin leer
+                </div>
+                <div class="mock-list">
+                  <div class="mock-row"><div class="mock-row-top"><strong>Alex</strong><span>2m</span></div><div class="mock-row-sub">Tomorrow's meetup slides</div></div>
+                  <div class="mock-row"><div class="mock-row-top"><strong>Sam</strong><span>14m</span></div><div class="mock-row-sub">Lunch plans?</div></div>
+                </div>
               </div>
             </div>
           </div>
